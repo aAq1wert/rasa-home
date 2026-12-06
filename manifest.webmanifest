@@ -1,0 +1,24 @@
+{
+  "id": "/rasa-home/",
+  "name": "رسا هوم | سامانه هوشمند مدیریت املاک",
+  "short_name": "رسا هوم",
+  "description": "مدیریت مشتریان، فایل‌های ملکی، درخواست‌ها و پیگیری‌های املاک",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/rasa-home/?source=pwa",
+  "scope": "/rasa-home/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0d0e10",
+  "theme_color": "#111111",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/rasa-home/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
