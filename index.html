@@ -5,31 +5,135 @@
 <meta name="theme-color" content="#111111">
 <title>رسا هوم | مدیریت هوشمند املاک</title>
 <style>
-:root{--bg:#0d0e10;--panel:#17191d;--panel2:#202329;--gold:#d5b15e;--muted:#9da3ad;--line:#30343b;--white:#f5f2e9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#121316;border-left:1px solid var(--line);padding:24px 16px}.brand{font-size:25px;font-weight:800;color:var(--gold);margin:8px 10px 4px}.tag{font-size:11px;color:var(--muted);margin:0 10px 30px}.nav button{display:flex;width:100%;padding:13px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#c9cbd0;text-align:right;cursor:pointer}.nav button.active,.nav button:hover{background:#29251b;color:var(--gold)}.main{padding:26px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{color:var(--gold);font-size:12px}.top h1{font-size:24px;margin:7px 0}.user{border:1px solid var(--line);border-radius:30px;padding:10px 14px;color:#ddd;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:28px;margin:12px 0 4px;color:var(--gold)}.section{margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sectionhead h2{font-size:17px}.btn{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--gold);border:1px solid var(--line)}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:560px}.table th,.table td{text-align:right;padding:14px 10px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:normal}.pill{color:#d9bd78;background:#332d1f;border-radius:20px;padding:5px 9px;font-size:11px}.content{display:none}.content.active{display:block}.formrow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin:12px 0 7px}.field input,.field select{width:100%;background:#101114;color:white;border:1px solid var(--line);padding:12px;border-radius:9px}.notice{color:var(--muted);font-size:12px;line-height:1.9;margin-top:18px}.empty{padding:32px;text-align:center;color:var(--muted)}@media(max-width:850px){.app{grid-template-columns:1fr}.side{border-left:0;border-bottom:1px solid var(--line);padding:14px}.brand{margin-bottom:3px}.tag{margin-bottom:12px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;margin:0;padding:10px}.main{padding:18px}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.grid{gap:9px}.card{padding:13px}.metric strong{font-size:23px}.top h1{font-size:19px}.user{font-size:11px}.formrow{grid-template-columns:1fr}}
-</style></head>
-<body><div class="app">
+:root{--bg:#0d0e10;--panel:#17191d;--panel2:#202329;--gold:#d5b15e;--muted:#9da3ad;--line:#30343b;--white:#f5f2e9;--red:#e07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(430px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}.brand{font-size:27px;font-weight:800;color:var(--gold);margin-bottom:5px}.muted{color:var(--muted);font-size:12px;line-height:1.9}.field{margin:14px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#101114;color:white;border:1px solid var(--line);padding:12px;border-radius:9px}.btn{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:var(--panel2);color:var(--gold);border:1px solid var(--line)}.message{font-size:12px;color:var(--red);min-height:20px;margin-top:8px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#121316;border-left:1px solid var(--line);padding:24px 16px}.tag{font-size:11px;color:var(--muted);margin:0 10px 24px}.nav button{display:flex;width:100%;padding:13px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#c9cbd0;text-align:right;cursor:pointer}.nav button.active,.nav button:hover{background:#29251b;color:var(--gold)}.main{padding:26px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{color:var(--gold);font-size:12px}.top h1{font-size:24px;margin:7px 0}.user{border:1px solid var(--line);border-radius:30px;padding:10px 14px;color:#ddd;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:28px;margin:12px 0 4px;color:var(--gold)}.section{margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.sectionhead h2{font-size:17px}.content{display:none}.content.active{display:block}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:560px}.table th,.table td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:normal}.pill{color:#d9bd78;background:#332d1f;border-radius:20px;padding:5px 9px;font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.formrow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.notice{color:var(--muted);font-size:12px;line-height:1.9}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{border-left:0;border-bottom:1px solid var(--line);padding:14px}.tag{margin-bottom:12px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;margin:0;padding:10px}.main{padding:18px}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.grid{gap:9px}.card{padding:13px}.metric strong{font-size:23px}.top h1{font-size:19px}.user{font-size:10px}.formrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-wrap">
+  <form id="loginForm" class="login">
+    <div class="brand">رَسا هوم</div><div class="muted">سامانه هوشمند مدیریت املاک</div>
+    <h2 style="font-size:18px;margin-top:25px">ورود مدیران</h2>
+    <div class="field"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="username" required placeholder="ایمیل حساب مدیر"></div>
+    <div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required placeholder="رمز عبور حساب"></div>
+    <button id="loginButton" class="btn" type="submit" style="width:100%">ورود به رسا هوم</button>
+    <div id="loginMessage" class="message" role="status"></div>
+    <p class="muted">ورود فقط برای حساب‌های فعال ثبت‌شده در سامانه امکان‌پذیر است.</p>
+  </form>
+</div>
+<div id="appShell" class="app hidden">
 <aside class="side"><div class="brand">رَسا هوم</div><div class="tag">سامانه هوشمند مدیریت املاک</div>
 <nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ داشبورد</button><button data-page="people">♙ مشتریان و مالکان</button><button data-page="properties">⌂ فایل‌های ملکی</button><button data-page="requests">☷ درخواست‌ها</button><button data-page="followups">◷ پیگیری‌ها و بازدید</button><button data-page="reports">▤ گزارش‌ها</button><button data-page="settings">⚙ تنظیمات</button>
 </nav></aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">RASA HOME / WORKSPACE</div><h1 id="pageTitle">داشبورد مدیریت</h1></div><div class="user">پنل مدیریت · نسخه آزمایشی</div></header>
-<section class="content active" id="dashboard"><div class="grid">
-<div class="card metric"><small>کل مشتریان</small><strong>۰</strong><small>ثبت‌شده در سامانه</small></div><div class="card metric"><small>فایل‌های ملکی</small><strong>۰</strong><small>فعال و بایگانی</small></div><div class="card metric"><small>درخواست‌های باز</small><strong>۰</strong><small>خرید، رهن و اجاره</small></div><div class="card metric"><small>پیگیری امروز</small><strong>۰</strong><small>تماس و بازدید</small></div></div>
-<div class="section"><div class="sectionhead"><h2>شروع سریع</h2></div><div class="grid"><div class="card"><h3>ثبت مشتری جدید</h3><p class="notice">اطلاعات خریدار، مستأجر یا مالک را ثبت کنید.</p><button class="btn" onclick="showPage('people')">ورود به مشتریان</button></div><div class="card"><h3>ثبت فایل ملکی</h3><p class="notice">مشخصات ملک و اطلاعات مالک را وارد کنید.</p><button class="btn" onclick="showPage('properties')">ورود به فایل‌ها</button></div><div class="card"><h3>ثبت درخواست</h3><p class="notice">نیاز مشتری را برای تطبیق با فایل‌ها ثبت کنید.</p><button class="btn" onclick="showPage('requests')">ورود به درخواست‌ها</button></div><div class="card"><h3>پیگیری‌ها</h3><p class="notice">تماس‌ها، قرارها و بازدیدها را مدیریت کنید.</p><button class="btn" onclick="showPage('followups')">ورود به پیگیری‌ها</button></div></div></div>
-<div class="section card"><div class="sectionhead"><h2>فعالیت‌های اخیر</h2><span class="pill">نمای آزمایشی</span></div><div class="empty">هنوز اطلاعاتی ثبت نشده است.</div></div>
+<header class="top"><div><div class="eyebrow">RASA HOME / WORKSPACE</div><h1 id="pageTitle">داشبورد مدیریت</h1></div><div class="actions"><span id="userLabel" class="user">مدیر</span><button id="logoutButton" class="btn secondary">خروج</button></div></header>
+<section class="content active" id="dashboard">
+<div class="grid">
+<div class="card metric"><small>کل مشتریان و مالکان</small><strong id="peopleCount">—</strong><small>اطلاعات ثبت‌شده</small></div>
+<div class="card metric"><small>فایل‌های ملکی</small><strong id="propertiesCount">—</strong><small>فایل‌های ثبت‌شده</small></div>
+<div class="card metric"><small>درخواست‌ها</small><strong id="requestsCount">—</strong><small>درخواست‌های مشتریان</small></div>
+<div class="card metric"><small>پیگیری‌های باز</small><strong id="followupsCount">—</strong><small>نیازمند اقدام</small></div>
+</div>
+<div class="section"><div class="sectionhead"><h2>شروع سریع</h2></div><div class="grid">
+<div class="card"><h3>ثبت مشتری جدید</h3><p class="notice">اطلاعات خریدار، مستأجر یا مالک را ثبت کنید.</p><button class="btn" onclick="showPage('people')">ورود به مشتریان</button></div>
+<div class="card"><h3>ثبت فایل ملکی</h3><p class="notice">مدیریت فایل‌های ملکی در مرحله بعد فعال می‌شود.</p><button class="btn secondary" onclick="showPage('properties')">ورود به فایل‌ها</button></div>
+<div class="card"><h3>ثبت درخواست</h3><p class="notice">درخواست‌های خرید، رهن و اجاره.</p><button class="btn secondary" onclick="showPage('requests')">ورود به درخواست‌ها</button></div>
+<div class="card"><h3>پیگیری‌ها</h3><p class="notice">تماس‌ها، قرارها و بازدیدها.</p><button class="btn secondary" onclick="showPage('followups')">ورود به پیگیری‌ها</button></div>
+</div></div>
+<div class="section card"><div class="sectionhead"><h2>وضعیت اتصال</h2><span class="pill">اتصال زنده</span></div><div id="connectionStatus" class="notice">در حال دریافت اطلاعات...</div></div>
 </section>
-<section class="content" id="people"><div class="card"><div class="sectionhead"><h2>مدیریت مشتریان و مالکان</h2><button class="btn" onclick="alert('در نسخه بعدی فرم ثبت و ذخیره‌سازی فعال می‌شود.')">+ افزودن مشتری</button></div><div class="empty">پس از اتصال پایگاه داده، فهرست مشتریان اینجا نمایش داده می‌شود.</div></div></section>
-<section class="content" id="properties"><div class="card"><div class="sectionhead"><h2>مدیریت فایل‌های ملکی</h2><button class="btn" onclick="alert('در نسخه بعدی فرم ثبت و ذخیره‌سازی فعال می‌شود.')">+ افزودن فایل</button></div><div class="empty">فایل‌های فروش، خرید، رهن و اجاره در این بخش مدیریت خواهند شد.</div></div></section>
-<section class="content" id="requests"><div class="card"><div class="sectionhead"><h2>درخواست‌های مشتریان</h2><button class="btn" onclick="alert('در نسخه بعدی فرم ثبت و ذخیره‌سازی فعال می‌شود.')">+ ثبت درخواست</button></div><div class="empty">درخواست‌های خرید و اجاره پس از اتصال پایگاه داده نمایش داده می‌شوند.</div></div></section>
-<section class="content" id="followups"><div class="card"><div class="sectionhead"><h2>پیگیری‌ها و بازدیدها</h2><button class="btn" onclick="alert('در نسخه بعدی فرم ثبت و ذخیره‌سازی فعال می‌شود.')">+ افزودن پیگیری</button></div><div class="empty">تماس‌های بعدی، یادآوری‌ها و زمان بازدیدها در این بخش قرار می‌گیرند.</div></div></section>
-<section class="content" id="reports"><div class="card"><h2>گزارش‌ها</h2><div class="empty">گزارش عملکرد، فایل‌ها، مشتریان و معاملات در مرحله بعد فعال می‌شود.</div></div></section>
-<section class="content" id="settings"><div class="card"><h2>تنظیمات سامانه</h2><p class="notice">ساختار دسترسی مدیر اصلی و مدیر دوم در مرحله اتصال پایگاه داده تنظیم خواهد شد.</p><span class="pill">نسخه آزمایشی · بدون ذخیره اطلاعات</span></div></section>
-<p class="notice">توجه: این نسخه فقط پیش‌نمایش ظاهری است. هنوز ورود کاربران، ذخیره اطلاعات، پیامک و عملیات واقعی فعال نشده‌اند. برای استفاده واقعی باید پایگاه داده و سطح دسترسی‌ها راه‌اندازی و آزمایش شوند.</p>
+<section class="content" id="people">
+<div class="card">
+<div class="sectionhead"><h2>مدیریت مشتریان و مالکان</h2><button class="btn" id="showPersonForm">+ افزودن مشتری</button></div>
+<form id="personForm" class="hidden">
+<div class="formrow">
+<div class="field"><label for="personName">نام و نام خانوادگی *</label><input id="personName" required maxlength="150"></div>
+<div class="field"><label for="personPhone">شماره تماس</label><input id="personPhone" type="tel" maxlength="30"></div>
+<div class="field"><label for="personType">نوع مخاطب</label><select id="personType"><option value="customer">مشتری</option><option value="owner">مالک</option><option value="both">مشتری و مالک</option></select></div>
+<div class="field"><label for="personNotes">توضیحات</label><input id="personNotes" maxlength="1000"></div>
+</div>
+<div class="actions"><button class="btn" id="savePerson" type="submit">ذخیره مشتری</button><button class="btn secondary" id="cancelPerson" type="button">انصراف</button></div>
+<div id="personMessage" class="message"></div>
+</form>
+<div id="peopleTable" class="empty">در حال بارگذاری...</div>
+</div>
+</section>
+<section class="content" id="properties"><div class="card"><h2>فایل‌های ملکی</h2><p class="notice">اتصال و فرم ثبت فایل ملکی در مرحله بعدی توسعه فعال می‌شود. اطلاعات موجود در پایگاه داده حذف یا تغییر نمی‌کند.</p></div></section>
+<section class="content" id="requests"><div class="card"><h2>درخواست‌های مشتریان</h2><p class="notice">اتصال و مدیریت درخواست‌ها در مرحله بعدی توسعه فعال می‌شود.</p></div></section>
+<section class="content" id="followups"><div class="card"><h2>پیگیری‌ها و بازدیدها</h2><p class="notice">اتصال و مدیریت پیگیری‌ها در مرحله بعدی توسعه فعال می‌شود.</p></div></section>
+<section class="content" id="reports"><div class="card"><h2>گزارش‌ها</h2><p class="notice">گزارش‌های مدیریتی پس از تکمیل ماژول‌ها فعال می‌شوند.</p></div></section>
+<section class="content" id="settings"><div class="card"><h2>تنظیمات سامانه</h2><p class="notice">دو حساب مدیر با نقش یکسان admin و دفتر مشترک از پایگاه داده خوانده می‌شوند. تغییر نقش کاربران از این صفحه انجام نمی‌شود.</p></div></section>
+<p class="notice">رسا هوم · نسخه اتصال اولیه. اطلاعات بر اساس مجوزهای پایگاه داده Supabase نمایش داده می‌شوند.</p>
 </main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = 'https://nwcwhalfexvhqfcngboi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_o846YwmUVGZ7qRHDabgOKg_2ep6dYAJ';
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const titles={dashboard:'داشبورد مدیریت',people:'مشتریان و مالکان',properties:'فایل‌های ملکی',requests:'درخواست‌های مشتریان',followups:'پیگیری‌ها و بازدیدها',reports:'گزارش‌ها',settings:'تنظیمات'};
-function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id]||'رسا هوم'}
-document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
-</script></body></html>
+let currentUser=null, currentProfile=null;
+const el=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();}
+el('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function setLoginMessage(msg){el('loginMessage').textContent=msg;}
+async function enterApp(user){
+ currentUser=user;
+ const {data:profile,error}=await client.from('profiles').select('id,office_id,full_name,role,is_active').eq('id',user.id).maybeSingle();
+ if(error||!profile||!profile.is_active||profile.role!=='admin'){
+   await client.auth.signOut();
+   setLoginMessage(error?'خطا در خواندن پروفایل: '+error.message:'این حساب پروفایل مدیریتی فعال ندارد.');
+   return;
+ }
+ currentProfile=profile;
+ el('loginScreen').classList.add('hidden');el('appShell').classList.remove('hidden');
+ el('userLabel').textContent=(profile.full_name||user.email)+' · مدیر';
+ el('connectionStatus').textContent='ورود موفق؛ دفتر کاری شناسایی شد. در حال بارگذاری آمار...';
+ await loadDashboard();
+}
+el('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=el('loginButton');button.disabled=true;button.textContent='در حال ورود...';setLoginMessage('');
+ const {data,error}=await client.auth.signInWithPassword({email:el('email').value.trim(),password:el('password').value});
+ button.disabled=false;button.textContent='ورود به رسا هوم';
+ if(error){setLoginMessage('ورود انجام نشد: '+error.message);return;}
+ await enterApp(data.user);
+});
+el('logoutButton').addEventListener('click',async()=>{await client.auth.signOut();currentUser=null;currentProfile=null;el('appShell').classList.add('hidden');el('loginScreen').classList.remove('hidden');el('loginForm').reset();setLoginMessage('با موفقیت خارج شدید.');});
+async function countRows(table,filter){
+ let q=client.from(table).select('*',{count:'exact',head:true});
+ if(filter)q=q.match(filter);
+ const {count,error}=await q;return error?null:count;
+}
+async function loadDashboard(){
+ const office={office_id:currentProfile.office_id};
+ const [p,pr,r,f]=await Promise.all([countRows('people',office),countRows('properties',office),countRows('requests',office),countRows('followups',{...office,status:'pending'})]);
+ el('peopleCount').textContent=p??'—';el('propertiesCount').textContent=pr??'—';el('requestsCount').textContent=r??'—';el('followupsCount').textContent=f??'—';
+ el('connectionStatus').textContent='متصل به Supabase؛ حساب '+(currentProfile.full_name||currentUser.email)+' فعال است. آمار بر اساس دفتر مشترک مدیران خوانده شد.';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadPeople(){
+ const box=el('peopleTable');box.textContent='در حال بارگذاری مشتریان...';
+ const {data,error}=await client.from('people').select('id,full_name,phone,person_type,notes,created_at').eq('office_id',currentProfile.office_id).order('created_at',{ascending:false}).limit(200);
+ if(error){box.textContent='خطا در دریافت اطلاعات: '+error.message;return;}
+ if(!data.length){box.innerHTML='<div class="empty">هنوز مشتری یا مالکی ثبت نشده است.</div>';return;}
+ box.innerHTML='<div class="tablewrap"><table class="table"><thead><tr><th>نام</th><th>شماره تماس</th><th>نوع مخاطب</th><th>تاریخ ثبت</th></tr></thead><tbody>'+data.map(x=>'<tr><td>'+esc(x.full_name)+'</td><td>'+esc(x.phone||'—')+'</td><td>'+({customer:'مشتری',owner:'مالک',both:'مشتری و مالک'}[x.person_type]||esc(x.person_type))+'</td><td>'+new Date(x.created_at).toLocaleDateString('fa-IR')+'</td></tr>').join('')+'</tbody></table></div>';
+}
+el('showPersonForm').addEventListener('click',()=>{el('personForm').classList.toggle('hidden');el('personName').focus();});
+el('cancelPerson').addEventListener('click',()=>{el('personForm').reset();el('personForm').classList.add('hidden');el('personMessage').textContent='';});
+el('personForm').addEventListener('submit',async e=>{
+ e.preventDefault();const b=el('savePerson');b.disabled=true;b.textContent='در حال ذخیره...';el('personMessage').textContent='';
+ const payload={office_id:currentProfile.office_id,full_name:el('personName').value.trim(),phone:el('personPhone').value.trim()||null,person_type:el('personType').value,notes:el('personNotes').value.trim()||null};
+ const {error}=await client.from('people').insert(payload);
+ b.disabled=false;b.textContent='ذخیره مشتری';
+ if(error){el('personMessage').textContent='ذخیره انجام نشد: '+error.message;return;}
+ el('personForm').reset();el('personForm').classList.add('hidden');el('personMessage').textContent='مشتری با موفقیت ذخیره شد.';
+ await loadPeople();await loadDashboard();
+});
+(async()=>{
+ const {data:{session}}=await client.auth.getSession();
+ if(session?.user)await enterApp(session.user);
+})();
+</script>
+</body></html>
