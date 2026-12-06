@@ -185,7 +185,38 @@ body>#propertyLightbox.property-lightbox-screen.open{position:fixed!important;in
 </div>
 <div class="section"><div class="sectionhead"><h2>درخواست‌های ثبت‌شده</h2><button class="btn secondary" type="button" onclick="loadRequests()">به‌روزرسانی</button></div><div id="requestsList"><div class="empty">در حال بارگذاری درخواست‌ها...</div></div></div>
 </section>
-<section class="content" id="followups"><div class="card"><h2>پیگیری‌ها و بازدیدها</h2><p class="notice">اتصال و مدیریت پیگیری‌ها در مرحله بعدی توسعه فعال می‌شود.</p></div></section>
+<section class="content" id="followups">
+<div class="card">
+ <div class="sectionhead"><div><h2>مدیریت پیگیری‌ها و بازدیدها</h2><p class="notice">تمام تماس‌ها، جلسات، بازدیدها و یادآوری‌های دفتر را ثبت و مدیریت کنید.</p></div><button class="btn" id="showFollowupForm" type="button">+ ثبت پیگیری</button></div>
+ <form id="followupForm" class="hidden">
+  <input id="followupId" type="hidden">
+  <div class="formrow">
+   <div class="field"><label for="followupPerson">مشتری / مالک</label><select id="followupPerson"><option value="">بدون اتصال به مخاطب</option></select></div>
+   <div class="field"><label for="followupType">نوع پیگیری *</label><select id="followupType" required><option value="call">تماس تلفنی</option><option value="visit">بازدید ملک</option><option value="meeting">جلسه حضوری</option><option value="message">ارسال پیام</option><option value="other">سایر</option></select></div>
+   <div class="field"><label for="followupProperty">ملک مرتبط</label><select id="followupProperty"><option value="">بدون اتصال به ملک</option></select></div>
+   <div class="field"><label for="followupRequest">درخواست مرتبط</label><select id="followupRequest"><option value="">بدون اتصال به درخواست</option></select></div>
+   <div class="field"><label for="followupDue">تاریخ و ساعت پیگیری *</label><input id="followupDue" type="datetime-local" required></div>
+   <div class="field"><label for="followupStatus">وضعیت</label><select id="followupStatus"><option value="pending">در انتظار انجام</option><option value="done">انجام‌شده</option><option value="cancelled">لغوشده</option></select></div>
+  </div>
+  <div class="field"><label for="followupNote">شرح پیگیری / نتیجه تماس</label><textarea id="followupNote" rows="3" maxlength="3000" placeholder="موضوع تماس، نتیجه مذاکره، زمان بازدید یا اقدام بعدی..."></textarea></div>
+  <div class="actions"><button class="btn" id="saveFollowup" type="submit">ذخیره پیگیری</button><button class="btn secondary" id="cancelFollowup" type="button">انصراف</button></div>
+  <div id="followupMessage" class="message" role="status"></div>
+ </form>
+</div>
+<div class="section grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+ <div class="card metric"><small>پیگیری‌های امروز</small><strong id="followupTodayCount">—</strong><small>موعد امروز</small></div>
+ <div class="card metric"><small>عقب‌افتاده</small><strong id="followupOverdueCount">—</strong><small>نیازمند رسیدگی</small></div>
+ <div class="card metric"><small>انجام‌شده</small><strong id="followupDoneCount">—</strong><small>سوابق تکمیل‌شده</small></div>
+</div>
+<div class="section card">
+ <div class="sectionhead"><h2>فهرست پیگیری‌ها</h2><button class="btn secondary" type="button" onclick="loadFollowups()">به‌روزرسانی</button></div>
+ <div class="formrow">
+  <div class="field"><label for="followupFilterStatus">فیلتر وضعیت</label><select id="followupFilterStatus"><option value="all">همه وضعیت‌ها</option><option value="pending">در انتظار انجام</option><option value="done">انجام‌شده</option><option value="cancelled">لغوشده</option></select></div>
+  <div class="field"><label for="followupFilterDate">فیلتر زمان</label><select id="followupFilterDate"><option value="all">همه زمان‌ها</option><option value="today">امروز</option><option value="overdue">عقب‌افتاده</option><option value="upcoming">آینده</option></select></div>
+ </div>
+ <div id="followupsList"><div class="empty">برای دریافت پیگیری‌ها وارد این بخش شوید.</div></div>
+</div>
+</section>
 <section class="content" id="reports"><div class="card"><h2>گزارش‌ها</h2><p class="notice">گزارش‌های مدیریتی پس از تکمیل ماژول‌ها فعال می‌شوند.</p></div></section>
 <section class="content" id="settings"><div class="card"><h2>تنظیمات سامانه</h2><p class="notice">دو حساب مدیر با نقش یکسان admin و دفتر مشترک از پایگاه داده خوانده می‌شوند. تغییر نقش کاربران از این صفحه انجام نمی‌شود.</p></div></section>
 <p class="notice">رسا هوم · نسخه اتصال اولیه. اطلاعات بر اساس مجوزهای پایگاه داده Supabase نمایش داده می‌شوند.</p>
@@ -198,7 +229,7 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_K
 const titles={dashboard:'داشبورد مدیریت',people:'مشتریان و مالکان',properties:'فایل‌های ملکی',requests:'درخواست‌های مشتریان',followups:'پیگیری‌ها و بازدیدها',reports:'گزارش‌ها',settings:'تنظیمات'};
 let currentUser=null, currentProfile=null;
 const el=id=>document.getElementById(id);
-function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}if(id==='requests'){loadRequestPeople();loadRequests();}}
+function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}if(id==='requests'){loadRequestPeople();loadRequests();}if(id==='followups'){loadFollowupOptions();loadFollowups();}}
 el('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 function setLoginMessage(msg){el('loginMessage').textContent=msg;}
 async function enterApp(user){
@@ -310,6 +341,112 @@ async function findRequestMatches(id){
  const {error:updateError}=await client.from('requests').update({status:'matched'}).eq('id',id).eq('office_id',currentProfile.office_id);
  if(!updateError)await loadDashboard();
 }
+
+const followupTypeLabels={call:'تماس تلفنی',visit:'بازدید ملک',meeting:'جلسه حضوری',message:'ارسال پیام',other:'سایر'};
+const followupStatusLabels={pending:'در انتظار انجام',done:'انجام‌شده',cancelled:'لغوشده'};
+let followupCache=[];
+function localDateTimeValue(date){
+ const d=new Date(date.getTime()-date.getTimezoneOffset()*60000);
+ return d.toISOString().slice(0,16);
+}
+function formatFollowupDate(value){
+ if(!value)return 'بدون زمان';
+ const d=new Date(value);
+ return d.toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'})+'، '+d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+}
+function followupDayState(row){
+ if(row.status!=='pending'||!row.due_at)return row.status;
+ const now=new Date(),due=new Date(row.due_at);
+ if(due<now)return 'overdue';
+ if(due.toDateString()===now.toDateString())return 'today';
+ return 'upcoming';
+}
+async function loadFollowupOptions(){
+ if(!currentProfile)return;
+ const [people,properties,requests]=await Promise.all([
+  client.from('people').select('id,full_name,phone').eq('office_id',currentProfile.office_id).order('full_name').limit(500),
+  client.from('properties').select('id,title').eq('office_id',currentProfile.office_id).order('created_at',{ascending:false}).limit(300),
+  client.from('requests').select('id,deal_type,property_type,city').eq('office_id',currentProfile.office_id).order('created_at',{ascending:false}).limit(300)
+ ]);
+ if(people.error){el('followupMessage').textContent='دریافت مخاطبان انجام نشد: '+people.error.message;return;}
+ const fill=(id,first,rows,label)=>{const select=el(id),keep=select.value;select.innerHTML='<option value="">'+first+'</option>'+(rows||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(label(x))+'</option>').join('');if(keep)select.value=keep;};
+ fill('followupPerson','بدون اتصال به مخاطب',people.data,x=>x.full_name+(x.phone?' · '+x.phone:''));
+ if(properties.error){el('followupMessage').textContent='دریافت فایل‌ها انجام نشد: '+properties.error.message;return;}
+ fill('followupProperty','بدون اتصال به ملک',properties.data,x=>x.title);
+ if(requests.error){el('followupMessage').textContent='دریافت درخواست‌ها انجام نشد: '+requests.error.message;return;}
+ fill('followupRequest','بدون اتصال به درخواست',requests.data,x=>(requestDealLabels[x.deal_type]||x.deal_type)+' · '+[x.property_type,x.city].filter(Boolean).join('، '));
+}
+async function loadFollowups(){
+ if(!currentProfile)return;
+ const box=el('followupsList');box.textContent='در حال دریافت پیگیری‌ها...';
+ const {data,error}=await client.from('followups').select('id,person_id,property_id,request_id,followup_type,due_at,note,status,created_at').eq('office_id',currentProfile.office_id).order('due_at',{ascending:true,nullsFirst:false}).limit(500);
+ if(error){box.textContent='دریافت پیگیری‌ها انجام نشد: '+error.message;return;}
+ followupCache=data||[];
+ const [people,properties]=await Promise.all([
+  client.from('people').select('id,full_name,phone').eq('office_id',currentProfile.office_id),
+  client.from('properties').select('id,title').eq('office_id',currentProfile.office_id)
+ ]);
+ const peopleMap=new Map((people.data||[]).map(x=>[x.id,x]));
+ const propertyMap=new Map((properties.data||[]).map(x=>[x.id,x]));
+ const today=followupCache.filter(x=>followupDayState(x)==='today').length;
+ const overdue=followupCache.filter(x=>followupDayState(x)==='overdue').length;
+ const done=followupCache.filter(x=>x.status==='done').length;
+ el('followupTodayCount').textContent=today.toLocaleString('fa-IR');
+ el('followupOverdueCount').textContent=overdue.toLocaleString('fa-IR');
+ el('followupDoneCount').textContent=done.toLocaleString('fa-IR');
+ const statusFilter=el('followupFilterStatus').value,dateFilter=el('followupFilterDate').value;
+ const filtered=followupCache.filter(x=>(statusFilter==='all'||x.status===statusFilter)&&(dateFilter==='all'||followupDayState(x)===dateFilter));
+ if(!filtered.length){box.innerHTML='<div class="empty">برای فیلتر انتخاب‌شده پیگیری‌ای وجود ندارد. از دکمه «ثبت پیگیری» استفاده کنید.</div>';return;}
+ box.innerHTML=filtered.map(x=>{
+  const person=peopleMap.get(x.person_id),property=propertyMap.get(x.property_id),dayState=followupDayState(x);
+  const stateLabel=dayState==='overdue'?'عقب‌افتاده':dayState==='today'?'موعد امروز':dayState==='upcoming'?'آینده':followupStatusLabels[x.status]||x.status;
+  const stateColor=dayState==='overdue'?' style="color:#ff9999;border-color:#8b4141"':dayState==='today'?' style="color:#e8c66f;border-color:#8a7135"':'';
+  return '<article class="card property-card"><div class="sectionhead"><div><strong>'+esc(followupTypeLabels[x.followup_type]||x.followup_type)+'</strong><div class="notice">'+esc(formatFollowupDate(x.due_at))+'</div></div><span class="pill"'+stateColor+'>'+esc(stateLabel)+'</span></div><div class="notice">مخاطب: '+esc(person?person.full_name+(person.phone?' · '+person.phone:''):'ثبت نشده / حذف شده')+'</div><div class="notice">ملک: '+esc(property?.title||'بدون اتصال')+'</div>'+(x.note?'<p style="white-space:pre-wrap;line-height:1.9;font-size:13px">'+esc(x.note)+'</p>':'')+'<div class="actions" style="margin-top:12px"><select aria-label="تغییر وضعیت پیگیری" style="max-width:175px;background:#101114;color:#eee;border:1px solid var(--line);border-radius:8px;padding:8px" onchange="updateFollowupStatus(\''+esc(x.id)+'\',this.value)"><option value="pending" '+(x.status==='pending'?'selected':'')+'>در انتظار انجام</option><option value="done" '+(x.status==='done'?'selected':'')+'>انجام‌شده</option><option value="cancelled" '+(x.status==='cancelled'?'selected':'')+'>لغوشده</option></select><button class="btn secondary" type="button" onclick="editFollowup(\''+esc(x.id)+'\')">ویرایش</button><button class="btn secondary" type="button" onclick="deleteFollowup(\''+esc(x.id)+'\')">حذف</button></div></article>';
+ }).join('');
+}
+function resetFollowupForm(){
+ el('followupForm').reset();el('followupId').value='';el('followupStatus').value='pending';
+ el('followupDue').value=localDateTimeValue(new Date(Date.now()+60*60*1000));
+ el('saveFollowup').textContent='ذخیره پیگیری';el('followupMessage').textContent='';
+}
+el('showFollowupForm').addEventListener('click',async()=>{resetFollowupForm();await loadFollowupOptions();el('followupForm').classList.remove('hidden');el('followupForm').scrollIntoView({behavior:'smooth',block:'start'});});
+el('cancelFollowup').addEventListener('click',()=>{el('followupForm').classList.add('hidden');resetFollowupForm();});
+el('followupForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const b=el('saveFollowup'),msg=el('followupMessage'),id=el('followupId').value;
+ const due=el('followupDue').value;
+ if(!due){msg.textContent='تاریخ و ساعت پیگیری را مشخص کنید.';return;}
+ const dueDate=new Date(due);
+ if(Number.isNaN(dueDate.getTime())){msg.textContent='تاریخ یا ساعت واردشده معتبر نیست.';return;}
+ b.disabled=true;b.textContent='در حال ذخیره...';msg.textContent='';
+ const payload={office_id:currentProfile.office_id,person_id:el('followupPerson').value||null,property_id:el('followupProperty').value||null,request_id:el('followupRequest').value||null,followup_type:el('followupType').value,due_at:dueDate.toISOString(),note:el('followupNote').value.trim()||null,status:el('followupStatus').value};
+ const result=id?await client.from('followups').update(payload).eq('id',id).eq('office_id',currentProfile.office_id):await client.from('followups').insert(payload);
+ b.disabled=false;b.textContent=id?'ذخیره تغییرات':'ذخیره پیگیری';
+ if(result.error){msg.textContent='ذخیره پیگیری انجام نشد: '+result.error.message;return;}
+ msg.textContent=id?'تغییرات پیگیری ذخیره شد.':'پیگیری جدید با موفقیت ثبت شد.';
+ el('followupForm').classList.add('hidden');resetFollowupForm();await loadFollowups();await loadDashboard();
+});
+async function updateFollowupStatus(id,status){
+ if(!followupStatusLabels[status])return;
+ const {error}=await client.from('followups').update({status}).eq('id',id).eq('office_id',currentProfile.office_id);
+ if(error){alert('تغییر وضعیت انجام نشد: '+error.message);return;}
+ await loadFollowups();await loadDashboard();
+}
+function editFollowup(id){
+ const x=followupCache.find(v=>v.id===id);if(!x)return;
+ resetFollowupForm();el('followupId').value=x.id;el('followupPerson').value=x.person_id||'';el('followupProperty').value=x.property_id||'';el('followupRequest').value=x.request_id||'';
+ el('followupType').value=x.followup_type;el('followupDue').value=x.due_at?localDateTimeValue(new Date(x.due_at)):'';el('followupStatus').value=x.status;el('followupNote').value=x.note||'';
+ el('saveFollowup').textContent='ذخیره تغییرات';el('followupForm').classList.remove('hidden');el('followupForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function deleteFollowup(id){
+ if(!confirm('این پیگیری حذف شود؟ این عملیات قابل بازگشت نیست.'))return;
+ const {error}=await client.from('followups').delete().eq('id',id).eq('office_id',currentProfile.office_id);
+ if(error){alert('حذف پیگیری انجام نشد: '+error.message);return;}
+ await loadFollowups();await loadDashboard();
+}
+el('followupFilterStatus').addEventListener('change',loadFollowups);
+el('followupFilterDate').addEventListener('change',loadFollowups);
+
 async function loadPeople(){
  const box=el('peopleTable');box.textContent='در حال بارگذاری مشتریان...';
  const {data,error}=await client.from('people').select('id,full_name,phone,person_type,notes,created_at').eq('office_id',currentProfile.office_id).order('created_at',{ascending:false}).limit(200);
