@@ -217,7 +217,49 @@ body>#propertyLightbox.property-lightbox-screen.open{position:fixed!important;in
  <div id="followupsList"><div class="empty">برای دریافت پیگیری‌ها وارد این بخش شوید.</div></div>
 </div>
 </section>
-<section class="content" id="reports"><div class="card"><h2>گزارش‌ها</h2><p class="notice">گزارش‌های مدیریتی پس از تکمیل ماژول‌ها فعال می‌شوند.</p></div></section>
+<section class="content" id="reports">
+ <div class="card">
+  <div class="sectionhead"><div><h2>مرکز گزارش‌های مدیریتی</h2><p class="notice">تحلیل عملکرد دفتر بر اساس اطلاعات واقعی ثبت‌شده در رسا هوم</p></div><div class="actions"><button class="btn secondary" type="button" onclick="loadReports()">به‌روزرسانی</button><button class="btn" type="button" onclick="exportReports()">خروجی CSV</button></div></div>
+  <div class="formrow">
+   <div class="field"><label for="reportPeriod">بازه گزارش</label><select id="reportPeriod"><option value="30">۳۰ روز اخیر</option><option value="7">۷ روز اخیر</option><option value="month">ماه جاری</option><option value="90">۹۰ روز اخیر</option><option value="all">از ابتدای فعالیت</option><option value="custom">بازه دلخواه</option></select></div>
+   <div class="field"><label for="reportStart">از تاریخ</label><input id="reportStart" type="date" disabled></div>
+   <div class="field"><label for="reportEnd">تا تاریخ</label><input id="reportEnd" type="date" disabled></div>
+  </div>
+  <div id="reportMessage" class="notice" role="status">برای مشاهده گزارش، در حال آماده‌سازی اطلاعات هستیم...</div>
+ </div>
+ <div class="section">
+  <div class="sectionhead"><h2>شاخص‌های کلیدی عملکرد</h2><span class="pill" id="reportRangeLabel">۳۰ روز اخیر</span></div>
+  <div class="grid">
+   <div class="card metric"><small>مشتریان و مالکان جدید</small><strong id="reportPeople">—</strong><small>ثبت‌شده در بازه</small></div>
+   <div class="card metric"><small>فایل‌های ملکی جدید</small><strong id="reportNewProperties">—</strong><small>ثبت‌شده در بازه</small></div>
+   <div class="card metric"><small>فایل‌های فعال</small><strong id="reportActiveProperties">—</strong><small>وضعیت فعلی دفتر</small></div>
+   <div class="card metric"><small>درخواست‌های جدید</small><strong id="reportRequests">—</strong><small>ثبت‌شده در بازه</small></div>
+   <div class="card metric"><small>درخواست‌های باز</small><strong id="reportOpenRequests">—</strong><small>جدید یا در حال پیگیری</small></div>
+   <div class="card metric"><small>پیگیری‌های در انتظار</small><strong id="reportPendingFollowups">—</strong><small>وضعیت فعلی دفتر</small></div>
+   <div class="card metric"><small>پیگیری‌های عقب‌افتاده</small><strong id="reportOverdueFollowups">—</strong><small>نیازمند رسیدگی</small></div>
+   <div class="card metric"><small>پیگیری‌های انجام‌شده</small><strong id="reportDoneFollowups">—</strong><small>موعد در بازه انتخابی</small></div>
+  </div>
+ </div>
+ <div class="section grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>ترکیب فایل‌های ملکی</h3><div id="reportPropertyMix" class="notice">در حال محاسبه...</div></div>
+  <div class="card"><h3>وضعیت درخواست‌های مشتریان</h3><div id="reportRequestMix" class="notice">در حال محاسبه...</div></div>
+  <div class="card"><h3>انواع پیگیری</h3><div id="reportFollowupMix" class="notice">در حال محاسبه...</div></div>
+  <div class="card"><h3>ترکیب مخاطبان</h3><div id="reportPeopleMix" class="notice">در حال محاسبه...</div></div>
+ </div>
+ <div class="section card">
+  <div class="sectionhead"><h2>عملکرد مناطق و محله‌ها</h2></div>
+  <div id="reportAreas" class="notice">در حال محاسبه...</div>
+ </div>
+ <div class="section card">
+  <div class="sectionhead"><h2>گزارش وضعیت فایل‌ها</h2></div>
+  <div id="reportPropertyTable" class="tablewrap"><div class="empty">در حال دریافت اطلاعات...</div></div>
+ </div>
+ <div class="section card">
+  <div class="sectionhead"><h2>گزارش درخواست‌ها و پیگیری‌ها</h2></div>
+  <div id="reportActivityTable" class="tablewrap"><div class="empty">در حال دریافت اطلاعات...</div></div>
+ </div>
+ <p class="notice">توجه: این گزارش‌ها بر اساس داده‌های ثبت‌شده در CRM محاسبه می‌شوند. مبلغ قرارداد، کمیسیون و درآمد واقعی تا زمانی که ماژول معاملات و ثبت قرارداد ساخته نشود، قابل گزارش قطعی نیست.</p>
+</section>
 <section class="content" id="settings"><div class="card"><h2>تنظیمات سامانه</h2><p class="notice">دو حساب مدیر با نقش یکسان admin و دفتر مشترک از پایگاه داده خوانده می‌شوند. تغییر نقش کاربران از این صفحه انجام نمی‌شود.</p></div></section>
 <p class="notice">رسا هوم · نسخه اتصال اولیه. اطلاعات بر اساس مجوزهای پایگاه داده Supabase نمایش داده می‌شوند.</p>
 </main></div>
@@ -229,7 +271,7 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_K
 const titles={dashboard:'داشبورد مدیریت',people:'مشتریان و مالکان',properties:'فایل‌های ملکی',requests:'درخواست‌های مشتریان',followups:'پیگیری‌ها و بازدیدها',reports:'گزارش‌ها',settings:'تنظیمات'};
 let currentUser=null, currentProfile=null;
 const el=id=>document.getElementById(id);
-function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}if(id==='requests'){loadRequestPeople();loadRequests();}if(id==='followups'){loadFollowupOptions();loadFollowups();}}
+function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}if(id==='requests'){loadRequestPeople();loadRequests();}if(id==='followups'){loadFollowupOptions();loadFollowups();}if(id==='reports')loadReports();}
 el('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 function setLoginMessage(msg){el('loginMessage').textContent=msg;}
 async function enterApp(user){
@@ -446,6 +488,111 @@ async function deleteFollowup(id){
 }
 el('followupFilterStatus').addEventListener('change',loadFollowups);
 el('followupFilterDate').addEventListener('change',loadFollowups);
+
+
+let reportData={people:[],properties:[],requests:[],followups:[]};
+let reportBounds={start:null,end:null};
+const reportFaNumber=n=>Number(n||0).toLocaleString('fa-IR');
+function dateInputLocal(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10);}
+function reportDateRange(){
+ const mode=el('reportPeriod').value,now=new Date();let start=null,end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999);
+ if(mode==='7'||mode==='30'||mode==='90'){start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-Number(mode)+1);}
+ else if(mode==='month'){start=new Date(now.getFullYear(),now.getMonth(),1);}
+ else if(mode==='custom'){
+  start=el('reportStart').value?new Date(el('reportStart').value+'T00:00:00'):null;
+  end=el('reportEnd').value?new Date(el('reportEnd').value+'T23:59:59.999'):null;
+ }
+ return {start,end,mode};
+}
+function inReportRange(value,bounds){
+ if(!value)return false;const d=new Date(value);if(Number.isNaN(d.getTime()))return false;
+ return (!bounds.start||d>=bounds.start)&&(!bounds.end||d<=bounds.end);
+}
+function reportCountBy(rows,key,labels){
+ const counts={};(rows||[]).forEach(x=>{const k=x[key]||'unknown';counts[k]=(counts[k]||0)+1;});
+ const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+ if(!entries.length)return '<div class="empty">داده‌ای برای نمایش وجود ندارد.</div>';
+ const max=Math.max(...entries.map(x=>x[1]),1);
+ return entries.map(([k,n])=>'<div style="display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:8px;align-items:center;margin:12px 0;font-size:12px"><span>'+esc(labels[k]||k)+'</span><span style="height:9px;background:#30343b;border-radius:10px;overflow:hidden"><i style="display:block;width:'+(n/max*100)+'%;height:100%;background:var(--gold);border-radius:10px"></i></span><b>'+reportFaNumber(n)+'</b></div>').join('');
+}
+function reportPropertyStatus(s){return ({active:'فعال',reserved:'رزرو شده',sold:'فروخته شده',rented:'اجاره داده شده',archived:'بایگانی'})[s]||s||'نامشخص';}
+function reportDealType(s){return ({sale:'فروش',rent:'رهن و اجاره',mortgage:'رهن کامل',pre_sale:'پیش‌فروش',buy:'خرید'})[s]||s||'نامشخص';}
+function reportRequestStatus(s){return ({open:'جدید',in_progress:'در حال پیگیری',matched:'ملک منطبق',closed:'بسته‌شده'})[s]||s||'نامشخص';}
+function renderReportTable(rows,headers,renderRow){
+ if(!rows.length)return '<div class="empty">اطلاعاتی برای نمایش وجود ندارد.</div>';
+ return '<table class="table"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(renderRow).join('')+'</tbody></table>';
+}
+async function loadReports(){
+ if(!currentProfile)return;
+ const msg=el('reportMessage');msg.textContent='در حال دریافت و تحلیل اطلاعات دفتر...';
+ const period=el('reportPeriod').value,custom=period==='custom';
+ el('reportStart').disabled=!custom;el('reportEnd').disabled=!custom;
+ const bounds=reportDateRange();
+ if(bounds.start&&bounds.end&&bounds.start>bounds.end){msg.textContent='تاریخ شروع نباید بعد از تاریخ پایان باشد.';return;}
+ const office=currentProfile.office_id;
+ const results=await Promise.all([
+  client.from('people').select('id,full_name,person_type,created_at').eq('office_id',office).order('created_at',{ascending:false}).limit(1000),
+  client.from('properties').select('id,title,deal_type,property_type,city,area,area_m2,price,deposit,monthly_rent,status,created_at').eq('office_id',office).order('created_at',{ascending:false}).limit(1000),
+  client.from('requests').select('id,deal_type,property_type,city,status,created_at').eq('office_id',office).order('created_at',{ascending:false}).limit(1000),
+  client.from('followups').select('id,followup_type,due_at,note,status,created_at').eq('office_id',office).order('created_at',{ascending:false}).limit(1000)
+ ]);
+ const names=['مخاطبان','فایل‌های ملکی','درخواست‌ها','پیگیری‌ها'];
+ const failed=results.map((r,i)=>r.error?names[i]+': '+r.error.message:null).filter(Boolean);
+ if(failed.length){msg.textContent='بخشی از گزارش قابل دریافت نیست: '+failed.join(' | ');return;}
+ reportData={people:results[0].data||[],properties:results[1].data||[],requests:results[2].data||[],followups:results[3].data||[]};
+ reportBounds=bounds;
+ const people=reportData.people.filter(x=>inReportRange(x.created_at,bounds));
+ const newProperties=reportData.properties.filter(x=>inReportRange(x.created_at,bounds));
+ const requests=reportData.requests.filter(x=>inReportRange(x.created_at,bounds));
+ const dueFollowups=reportData.followups.filter(x=>inReportRange(x.due_at,bounds));
+ const active=reportData.properties.filter(x=>x.status==='active');
+ const pending=reportData.followups.filter(x=>x.status==='pending');
+ const now=new Date();
+ const overdue=pending.filter(x=>x.due_at&&new Date(x.due_at)<now);
+ const completed=dueFollowups.filter(x=>x.status==='done');
+ const openRequests=reportData.requests.filter(x=>['open','in_progress'].includes(x.status));
+ const set=(id,n)=>el(id).textContent=reportFaNumber(n);
+ set('reportPeople',people.length);set('reportNewProperties',newProperties.length);set('reportActiveProperties',active.length);set('reportRequests',requests.length);set('reportOpenRequests',openRequests.length);set('reportPendingFollowups',pending.length);set('reportOverdueFollowups',overdue.length);set('reportDoneFollowups',completed.length);
+ const rangeText=period==='all'?'از ابتدای فعالیت':period==='month'?'ماه جاری':period==='custom'?'بازه دلخواه':period+' روز اخیر';
+ el('reportRangeLabel').textContent=rangeText;
+ const dateText=d=>d?d.toLocaleDateString('fa-IR'):'بدون محدودیت';
+ msg.textContent='گزارش بر اساس '+rangeText+' آماده شد. داده‌های دفتر: '+reportFaNumber(reportData.people.length)+' مخاطب، '+reportFaNumber(reportData.properties.length)+' فایل، '+reportFaNumber(reportData.requests.length)+' درخواست و '+reportFaNumber(reportData.followups.length)+' پیگیری. بازه: '+dateText(bounds.start)+' تا '+dateText(bounds.end)+'.';
+ el('reportPropertyMix').innerHTML=reportCountBy(reportData.properties,'status',{active:'فعال',reserved:'رزرو شده',sold:'فروخته شده',rented:'اجاره داده شده',archived:'بایگانی'});
+ el('reportRequestMix').innerHTML=reportCountBy(reportData.requests,'status',{open:'جدید',in_progress:'در حال پیگیری',matched:'ملک منطبق پیدا شد',closed:'بسته‌شده'});
+ el('reportFollowupMix').innerHTML=reportCountBy(reportData.followups,'followup_type',{call:'تماس تلفنی',visit:'بازدید ملک',meeting:'جلسه حضوری',message:'ارسال پیام',other:'سایر'});
+ el('reportPeopleMix').innerHTML=reportCountBy(reportData.people,'person_type',{customer:'مشتری',owner:'مالک',both:'مشتری و مالک'});
+ const areas={};reportData.properties.forEach(x=>{const key=[x.city,x.area].filter(Boolean).join('، ')||'منطقه ثبت نشده';areas[key]=(areas[key]||0)+1;});
+ const areaRows=Object.entries(areas).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ el('reportAreas').innerHTML=areaRows.length?'<div class="tablewrap"><table class="table"><thead><tr><th>شهر / محله</th><th>تعداد فایل</th></tr></thead><tbody>'+areaRows.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+reportFaNumber(x[1])+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">هنوز منطقه‌ای در فایل‌ها ثبت نشده است.</div>';
+ const statusCounts={};reportData.properties.forEach(x=>{const k=x.status||'unknown';statusCounts[k]=(statusCounts[k]||0)+1;});
+ el('reportPropertyTable').innerHTML=renderReportTable(Object.entries(statusCounts).sort((a,b)=>b[1]-a[1]),['وضعیت فایل','تعداد','درصد'],x=>'<tr><td>'+esc(reportPropertyStatus(x[0]))+'</td><td>'+reportFaNumber(x[1])+'</td><td>'+((x[1]/Math.max(reportData.properties.length,1))*100).toFixed(1)+'٪</td></tr>');
+ const activityRows=[
+  ['درخواست‌های جدید در بازه',requests.length],
+  ['درخواست‌های باز فعلی',openRequests.length],
+  ['پیگیری‌های با موعد در بازه',dueFollowups.length],
+  ['پیگیری‌های انجام‌شده در بازه',completed.length],
+  ['پیگیری‌های عقب‌افتاده فعلی',overdue.length],
+  ['فایل‌های فروخته‌شده',reportData.properties.filter(x=>x.status==='sold').length],
+  ['فایل‌های اجاره‌داده‌شده',reportData.properties.filter(x=>x.status==='rented').length]
+ ];
+ el('reportActivityTable').innerHTML=renderReportTable(activityRows,['شاخص','تعداد'],x=>'<tr><td>'+esc(x[0])+'</td><td>'+reportFaNumber(x[1])+'</td></tr>');
+}
+function exportReports(){
+ if(!reportData.people.length&&!reportData.properties.length&&!reportData.requests.length&&!reportData.followups.length){alert('ابتدا گزارش را بارگذاری کنید.');return;}
+ const rows=[['بخش','شاخص','مقدار'],['گزارش دفتر','بازه',el('reportRangeLabel').textContent],
+ ['مخاطبان','کل مخاطبان',reportData.people.length],['مخاطبان','مخاطبان جدید در بازه',reportData.people.filter(x=>inReportRange(x.created_at,reportBounds)).length],
+ ['فایل‌ها','کل فایل‌ها',reportData.properties.length],['فایل‌ها','فایل فعال',reportData.properties.filter(x=>x.status==='active').length],
+ ['فایل‌ها','فروخته‌شده',reportData.properties.filter(x=>x.status==='sold').length],['فایل‌ها','اجاره‌داده‌شده',reportData.properties.filter(x=>x.status==='rented').length],
+ ['درخواست‌ها','کل درخواست‌ها',reportData.requests.length],['درخواست‌ها','درخواست باز',reportData.requests.filter(x=>['open','in_progress'].includes(x.status)).length],
+ ['پیگیری‌ها','کل پیگیری‌ها',reportData.followups.length],['پیگیری‌ها','در انتظار',reportData.followups.filter(x=>x.status==='pending').length],
+ ['پیگیری‌ها','انجام‌شده',reportData.followups.filter(x=>x.status==='done').length]];
+ const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='rasa-home-management-report.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+el('reportPeriod').addEventListener('change',()=>{const custom=el('reportPeriod').value==='custom';el('reportStart').disabled=!custom;el('reportEnd').disabled=!custom;loadReports();});
+el('reportStart').addEventListener('change',loadReports);
+el('reportEnd').addEventListener('change',loadReports);
 
 async function loadPeople(){
  const box=el('peopleTable');box.textContent='در حال بارگذاری مشتریان...';
