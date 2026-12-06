@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111111">
 <meta name="description" content="رسا هوم؛ سامانه مدیریت مشتریان، فایل‌های ملکی و پیگیری‌های املاک">
-<meta name="application-version" content="1.0.1">
+<meta name="application-version" content="1.1.0">
 <title>رسا هوم | مدیریت هوشمند املاک</title>
 <style>
 :root{--bg:#0d0e10;--panel:#17191d;--panel2:#202329;--gold:#d5b15e;--muted:#9da3ad;--line:#30343b;--white:#f5f2e9;--red:#e07878}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}.hidden{display:none!important}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(430px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}.brand{font-size:27px;font-weight:800;color:var(--gold);margin-bottom:5px}.muted{color:var(--muted);font-size:12px;line-height:1.9}.field{margin:14px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#101114;color:white;border:1px solid var(--line);padding:12px;border-radius:9px}.btn{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:var(--panel2);color:var(--gold);border:1px solid var(--line)}.message{font-size:12px;color:var(--red);min-height:20px;margin-top:8px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#121316;border-left:1px solid var(--line);padding:24px 16px}.tag{font-size:11px;color:var(--muted);margin:0 10px 24px}.nav button{display:flex;width:100%;padding:13px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#c9cbd0;text-align:right;cursor:pointer}.nav button.active,.nav button:hover{background:#29251b;color:var(--gold)}.main{padding:26px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{color:var(--gold);font-size:12px}.top h1{font-size:24px;margin:7px 0}.user{border:1px solid var(--line);border-radius:30px;padding:10px 14px;color:#ddd;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:28px;margin:12px 0 4px;color:var(--gold)}.section{margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.sectionhead h2{font-size:17px}.content{display:none}.content.active{display:block}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:560px}.table th,.table td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:normal}.pill{color:#d9bd78;background:#332d1f;border-radius:20px;padding:5px 9px;font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.formrow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.notice{color:var(--muted);font-size:12px;line-height:1.9}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(430px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}.brand{font-size:27px;font-weight:800;color:var(--gold);margin-bottom:5px}.muted{color:var(--muted);font-size:12px;line-height:1.9}.field{margin:14px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#101114;color:white;border:1px solid var(--line);padding:12px;border-radius:9px}.btn{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:var(--panel2);color:var(--gold);border:1px solid var(--line)}.message{font-size:12px;color:var(--red);min-height:20px;margin-top:8px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#121316;border-left:1px solid var(--line);padding:24px 16px}.tag{font-size:11px;color:var(--muted);margin:0 10px 24px}.nav button{display:flex;width:100%;padding:13px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#c9cbd0;text-align:right;cursor:pointer}.nav button.active,.nav button:hover{background:#29251b;color:var(--gold)}.main{padding:26px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{color:var(--gold);font-size:12px}.top h1{font-size:24px;margin:7px 0}.user{border:1px solid var(--line);border-radius:30px;padding:10px 14px;color:#ddd;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:28px;margin:12px 0 4px;color:var(--gold)}.section{margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.sectionhead h2{font-size:17px}.content{display:none}.content.active{display:block}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:560px}.table th,.table td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:normal}.pill{color:#d9bd78;background:#332d1f;border-radius:20px;padding:5px 9px;font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.formrow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.notice{color:var(--muted);font-size:12px;line-height:1.9}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.property-card{margin-top:12px}.property-images{display:flex;gap:7px;overflow:auto;margin-top:10px}.property-images img{width:88px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}textarea{resize:vertical}
 @media(max-width:850px){.app{grid-template-columns:1fr}.side{border-left:0;border-bottom:1px solid var(--line);padding:14px}.tag{margin-bottom:12px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;margin:0;padding:10px}.main{padding:18px}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.grid{gap:9px}.card{padding:13px}.metric strong{font-size:23px}.top h1{font-size:19px}.user{font-size:10px}.formrow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -63,7 +63,32 @@
 <div id="peopleTable" class="empty">در حال بارگذاری...</div>
 </div>
 </section>
-<section class="content" id="properties"><div class="card"><h2>فایل‌های ملکی</h2><p class="notice">اتصال و فرم ثبت فایل ملکی در مرحله بعدی توسعه فعال می‌شود. اطلاعات موجود در پایگاه داده حذف یا تغییر نمی‌کند.</p></div></section>
+<section class="content" id="properties">
+<div class="card">
+<div class="sectionhead"><h2>مدیریت فایل‌های ملکی</h2><button class="btn" id="showPropertyForm">+ ثبت فایل جدید</button></div>
+<form id="propertyForm" class="hidden">
+<div class="formrow">
+<div class="field"><label for="propTitle">عنوان فایل *</label><input id="propTitle" required maxlength="180" placeholder="مثلاً آپارتمان ۱۲۰ متری صفائیه"></div>
+<div class="field"><label for="propDeal">نوع معامله *</label><select id="propDeal" required><option value="فروش">فروش</option><option value="رهن و اجاره">رهن و اجاره</option><option value="اجاره">اجاره</option><option value="رهن کامل">رهن کامل</option></select></div>
+<div class="field"><label for="propType">نوع ملک *</label><select id="propType" required><option value="آپارتمان">آپارتمان</option><option value="خانه">خانه</option><option value="زمین">زمین</option><option value="مغازه">مغازه</option><option value="دفتر کار">دفتر کار</option><option value="باغ و ویلا">باغ و ویلا</option><option value="سایر">سایر</option></select></div>
+<div class="field"><label for="propOwner">مالک</label><select id="propOwner"><option value="">بدون انتخاب مالک</option></select></div>
+<div class="field"><label for="propCity">شهر</label><input id="propCity" value="یزد" maxlength="100"></div>
+<div class="field"><label for="propArea">محله / منطقه</label><input id="propArea" maxlength="150" placeholder="مثلاً صفائیه"></div>
+<div class="field"><label for="propAddress">آدرس</label><input id="propAddress" maxlength="500"></div>
+<div class="field"><label for="propSize">متراژ (متر مربع)</label><input id="propSize" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="propRooms">تعداد اتاق</label><input id="propRooms" type="number" min="0" step="1"></div>
+<div class="field"><label for="propPrice">قیمت فروش (تومان)</label><input id="propPrice" type="number" min="0" step="1"></div>
+<div class="field"><label for="propDeposit">مبلغ رهن (تومان)</label><input id="propDeposit" type="number" min="0" step="1"></div>
+<div class="field"><label for="propRent">اجاره ماهانه (تومان)</label><input id="propRent" type="number" min="0" step="1"></div>
+<div class="field"><label for="propStatus">وضعیت فایل</label><select id="propStatus"><option value="فعال">فعال</option><option value="در انتظار">در انتظار</option><option value="معامله شد">معامله شد</option><option value="بایگانی">بایگانی</option></select></div>
+<div class="field" style="grid-column:1/-1"><label for="propDescription">توضیحات و امکانات</label><textarea id="propDescription" rows="4" maxlength="5000" placeholder="توضیحات ملک، امکانات، شرایط بازدید و..."></textarea></div>
+<div class="field" style="grid-column:1/-1"><label for="propPhotos">تصاویر ملک (حداکثر ۸ عکس، هر عکس حداکثر ۵ مگابایت)</label><input id="propPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><div class="notice">فرمت‌های مجاز: JPG، PNG و WebP. عکس‌ها در فضای خصوصی دفتر ذخیره می‌شوند.</div><div id="photoPreview" class="notice"></div></div>
+</div>
+<div class="actions"><button class="btn" id="saveProperty" type="submit">ذخیره فایل ملک</button><button class="btn secondary" id="cancelProperty" type="button">انصراف</button></div>
+<div id="propertyMessage" class="message" role="status"></div>
+</form>
+<div id="propertiesList" class="empty">در حال بارگذاری فایل‌های ملکی...</div>
+</div></section>
 <section class="content" id="requests"><div class="card"><h2>درخواست‌های مشتریان</h2><p class="notice">اتصال و مدیریت درخواست‌ها در مرحله بعدی توسعه فعال می‌شود.</p></div></section>
 <section class="content" id="followups"><div class="card"><h2>پیگیری‌ها و بازدیدها</h2><p class="notice">اتصال و مدیریت پیگیری‌ها در مرحله بعدی توسعه فعال می‌شود.</p></div></section>
 <section class="content" id="reports"><div class="card"><h2>گزارش‌ها</h2><p class="notice">گزارش‌های مدیریتی پس از تکمیل ماژول‌ها فعال می‌شوند.</p></div></section>
@@ -78,7 +103,7 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_K
 const titles={dashboard:'داشبورد مدیریت',people:'مشتریان و مالکان',properties:'فایل‌های ملکی',requests:'درخواست‌های مشتریان',followups:'پیگیری‌ها و بازدیدها',reports:'گزارش‌ها',settings:'تنظیمات'};
 let currentUser=null, currentProfile=null;
 const el=id=>document.getElementById(id);
-function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();}
+function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}}
 el('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 function setLoginMessage(msg){el('loginMessage').textContent=msg;}
 async function enterApp(user){
@@ -122,6 +147,80 @@ async function loadPeople(){
  if(!data.length){box.innerHTML='<div class="empty">هنوز مشتری یا مالکی ثبت نشده است.</div>';return;}
  box.innerHTML='<div class="tablewrap"><table class="table"><thead><tr><th>نام</th><th>شماره تماس</th><th>نوع مخاطب</th><th>تاریخ ثبت</th></tr></thead><tbody>'+data.map(x=>'<tr><td>'+esc(x.full_name)+'</td><td>'+esc(x.phone||'—')+'</td><td>'+({customer:'مشتری',owner:'مالک',both:'مشتری و مالک'}[x.person_type]||esc(x.person_type))+'</td><td>'+new Date(x.created_at).toLocaleDateString('fa-IR')+'</td></tr>').join('')+'</tbody></table></div>';
 }
+
+async function loadOwners(){
+ const select=el('propOwner');if(!select)return;
+ const keep=select.value;
+ const {data,error}=await client.from('people').select('id,full_name,person_type').eq('office_id',currentProfile.office_id).in('person_type',['owner','both']).order('full_name');
+ if(error){select.innerHTML='<option value="">فهرست مالک بارگذاری نشد</option>';return;}
+ select.innerHTML='<option value="">بدون انتخاب مالک</option>'+(data||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.full_name)+'</option>').join('');
+ if(keep)select.value=keep;
+}
+function toman(n){return n==null||n===''?'—':Number(n).toLocaleString('fa-IR')+' تومان';}
+async function loadProperties(){
+ const box=el('propertiesList');box.textContent='در حال بارگذاری فایل‌ها...';
+ const {data,error}=await client.from('properties').select('id,title,deal_type,property_type,city,area,area_m2,rooms,price,deposit,monthly_rent,status,created_at').eq('office_id',currentProfile.office_id).order('created_at',{ascending:false}).limit(100);
+ if(error){box.textContent='خطا در دریافت فایل‌ها: '+error.message;return;}
+ if(!data||!data.length){box.innerHTML='<div class="empty">هنوز فایلی ثبت نشده است. برای شروع روی «ثبت فایل جدید» بزنید.</div>';return;}
+ const imageResults=await Promise.all(data.map(async p=>{
+   const {data:imgs}=await client.from('property_images').select('storage_path').eq('property_id',p.id).eq('office_id',currentProfile.office_id);
+   const urls=await Promise.all((imgs||[]).slice(0,4).map(async im=>{
+     const {data:signed}=await client.storage.from('property-images').createSignedUrl(im.storage_path,3600);
+     return signed?.signedUrl||null;
+   }));
+   return {id:p.id,urls:urls.filter(Boolean)};
+ }));
+ const imageMap=new Map(imageResults.map(x=>[x.id,x.urls]));
+ box.innerHTML=data.map(p=>{
+   const urls=imageMap.get(p.id)||[];
+   return '<div class="card property-card"><div class="sectionhead"><div><strong>'+esc(p.title)+'</strong><div class="notice">'+esc(p.property_type||'')+' · '+esc(p.deal_type||'')+' · '+esc([p.city,p.area].filter(Boolean).join('، '))+'</div></div><span class="pill">'+esc(p.status||'—')+'</span></div><div class="notice">متراژ: '+esc(p.area_m2??'—')+' متر · اتاق: '+esc(p.rooms??'—')+'</div><div class="notice">قیمت: '+toman(p.price)+' · رهن: '+toman(p.deposit)+' · اجاره: '+toman(p.monthly_rent)+'</div>'+(urls.length?'<div class="property-images">'+urls.map(u=>'<img src="'+esc(u)+'" alt="تصویر ملک" loading="lazy">').join('')+'</div>':'<div class="notice">تصویری برای این فایل ثبت نشده است.</div>')+'</div>';
+ }).join('');
+}
+el('showPropertyForm').addEventListener('click',async()=>{el('propertyForm').classList.toggle('hidden');await loadOwners();});
+el('cancelProperty').addEventListener('click',()=>{el('propertyForm').reset();el('propCity').value='یزد';el('propertyForm').classList.add('hidden');el('propertyMessage').textContent='';el('photoPreview').textContent='';});
+el('propPhotos').addEventListener('change',()=>{
+ const files=Array.from(el('propPhotos').files||[]);
+ if(files.length>8){el('photoPreview').textContent='حداکثر ۸ عکس انتخاب کنید.';el('propPhotos').value='';return;}
+ const bad=files.find(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024);
+ if(bad){el('photoPreview').textContent='هر عکس باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.';el('propPhotos').value='';return;}
+ el('photoPreview').textContent=files.length?files.length.toLocaleString('fa-IR')+' عکس آماده بارگذاری است.':'';
+});
+el('propertyForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const b=el('saveProperty'),msg=el('propertyMessage'),files=Array.from(el('propPhotos').files||[]);
+ if(files.length>8||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024)){msg.textContent='تعداد یا اندازه/فرمت عکس‌ها مجاز نیست.';return;}
+ b.disabled=true;b.textContent='در حال ثبت ملک...';msg.textContent='';
+ const num=id=>el(id).value===''?null:Number(el(id).value);
+ const payload={
+  office_id:currentProfile.office_id,owner_person_id:el('propOwner').value||null,
+  title:el('propTitle').value.trim(),deal_type:el('propDeal').value,property_type:el('propType').value,
+  city:el('propCity').value.trim()||'یزد',area:el('propArea').value.trim()||null,address:el('propAddress').value.trim()||null,
+  area_m2:num('propSize'),rooms:num('propRooms'),price:num('propPrice'),deposit:num('propDeposit'),monthly_rent:num('propRent'),
+  status:el('propStatus').value,description:el('propDescription').value.trim()||null,created_by:currentUser.id
+ };
+ const {data:created,error}=await client.from('properties').insert(payload).select('id').single();
+ if(error){b.disabled=false;b.textContent='ذخیره فایل ملک';msg.textContent='ثبت ملک انجام نشد: '+error.message;return;}
+ let uploaded=[],failed=[];
+ for(const file of files){
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path=currentProfile.office_id+'/'+created.id+'/'+crypto.randomUUID()+'.'+ext;
+  const {error:uploadError}=await client.storage.from('property-images').upload(path,file,{contentType:file.type,upsert:false});
+  if(uploadError){failed.push(file.name+': '+uploadError.message);continue;}
+  uploaded.push({property_id:created.id,office_id:currentProfile.office_id,storage_path:path});
+ }
+ if(uploaded.length){
+  const {error:imageError}=await client.from('property_images').insert(uploaded);
+  if(imageError){
+   await client.storage.from('property-images').remove(uploaded.map(x=>x.storage_path));
+   failed.push('ثبت اطلاعات تصاویر: '+imageError.message);
+  }
+ }
+ b.disabled=false;b.textContent='ذخیره فایل ملک';
+ el('propertyForm').reset();el('propCity').value='یزد';el('propertyForm').classList.add('hidden');el('photoPreview').textContent='';
+ await loadProperties();await loadDashboard();
+ msg.textContent=failed.length?'ملک ثبت شد، اما بعضی تصاویر بارگذاری نشدند: '+failed.join(' | '):'ملک و '+uploaded.length.toLocaleString('fa-IR')+' تصویر با موفقیت ثبت شد.';
+});
+
 el('showPersonForm').addEventListener('click',()=>{el('personForm').classList.toggle('hidden');el('personName').focus();});
 el('cancelPerson').addEventListener('click',()=>{el('personForm').reset();el('personForm').classList.add('hidden');el('personMessage').textContent='';});
 el('personForm').addEventListener('submit',async e=>{
