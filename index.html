@@ -50,6 +50,41 @@ body>#propertyLightbox.property-lightbox-screen.open{position:fixed!important;in
  body>#propertyModal .detail-grid{grid-template-columns:1fr!important}
  body>#propertyModal .detail-gallery img{flex:0 0 88vw!important;width:88vw!important;height:42vh!important;min-height:250px!important;max-height:390px!important}
 }
+
+/* Compact, standard mobile workspace sizing (does not affect the full-screen property gallery) */
+@media screen and (max-width:600px){
+ html{font-size:14px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{width:100%;min-width:0;overflow-x:hidden}
+ .app{display:grid;grid-template-columns:minmax(0,1fr)!important;width:100%;min-width:0}
+ .side{width:100%;min-width:0;padding:10px 12px!important}
+ .brand{font-size:23px!important;line-height:1.5}
+ .tag{font-size:10px!important;margin:0 6px 9px!important}
+ .nav{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;width:100%;max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .nav button{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:9px 10px!important;margin:0!important;font-size:12px!important;line-height:1.5!important;white-space:nowrap!important}
+ .main{width:100%!important;min-width:0!important;max-width:100%!important;padding:12px!important;margin:0!important}
+ .top{align-items:flex-start!important;gap:8px!important;margin-bottom:16px!important;flex-wrap:wrap}
+ .top h1{font-size:18px!important;line-height:1.6}
+ .eyebrow{font-size:10px!important}
+ .user{font-size:10px!important;padding:7px 10px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%;min-width:0}
+ .grid>.card,.card{min-width:0!important;padding:12px!important;border-radius:13px!important}
+ .metric small{font-size:11px!important;line-height:1.7}
+ .metric strong{font-size:22px!important;margin:8px 0 3px!important}
+ .section{margin-top:16px!important}
+ .sectionhead{gap:7px!important;flex-wrap:wrap}
+ .sectionhead h2{font-size:15px!important}
+ .content,.content.active{width:100%;min-width:0}
+ .formrow{grid-template-columns:minmax(0,1fr)!important}
+ .field input,.field select,.field textarea{font-size:14px!important;padding:10px!important}
+ .btn{font-size:12px!important;padding:9px 11px!important}
+ .tablewrap{max-width:100%;overflow-x:auto}
+ .property-card{width:100%;min-width:0}
+}
+@media screen and (max-width:360px){
+ .main{padding:9px!important}
+ .grid{grid-template-columns:minmax(0,1fr)!important}
+ .nav button{font-size:11px!important;padding:8px!important}
+}
 </style>
 </head>
 <body>
