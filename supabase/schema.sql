@@ -77,7 +77,7 @@ create table if not exists public.audit_logs (
 );
 
 -- Ensure linked records always belong to the same office.
-do $
+do $$
 begin
   if not exists (select 1 from pg_constraint where conname = 'people_id_office_unique') then
     alter table public.people add constraint people_id_office_unique unique (id, office_id);
@@ -89,7 +89,7 @@ begin
     alter table public.requests add constraint requests_id_office_unique unique (id, office_id);
   end if;
 end
-$;
+$$;
 
 alter table public.properties drop constraint if exists properties_owner_person_id_fkey;
 alter table public.requests drop constraint if exists requests_person_id_fkey;
