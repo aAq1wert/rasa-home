@@ -260,7 +260,36 @@ body>#propertyLightbox.property-lightbox-screen.open{position:fixed!important;in
  </div>
  <p class="notice">توجه: این گزارش‌ها بر اساس داده‌های ثبت‌شده در CRM محاسبه می‌شوند. مبلغ قرارداد، کمیسیون و درآمد واقعی تا زمانی که ماژول معاملات و ثبت قرارداد ساخته نشود، قابل گزارش قطعی نیست.</p>
 </section>
-<section class="content" id="settings"><div class="card"><h2>تنظیمات سامانه</h2><p class="notice">دو حساب مدیر با نقش یکسان admin و دفتر مشترک از پایگاه داده خوانده می‌شوند. تغییر نقش کاربران از این صفحه انجام نمی‌شود.</p></div></section>
+<section class="content" id="settings">
+ <div class="card">
+  <div class="sectionhead"><div><h2>مرکز مدیریت حساب‌ها و امنیت دفتر</h2><p class="notice">اطلاعات زنده حساب‌های مدیریتی و دفتر مشترک از پایگاه داده خوانده می‌شود.</p></div><button class="btn secondary" type="button" onclick="loadSettings()">به‌روزرسانی اطلاعات</button></div>
+  <div id="settingsMessage" class="notice" role="status">برای دریافت اطلاعات، در حال اتصال...</div>
+ </div>
+ <div class="section grid">
+  <div class="card metric"><small>تعداد حساب‌های مدیریتی</small><strong id="settingsAdminCount">—</strong><small>حساب‌های ثبت‌شده در این دفتر</small></div>
+  <div class="card metric"><small>مدیران فعال</small><strong id="settingsActiveCount">—</strong><small>دارای دسترسی ورود</small></div>
+  <div class="card metric"><small>نقش مشترک</small><strong style="font-size:22px">ADMIN</strong><small>سطح دسترسی یکسان</small></div>
+  <div class="card metric"><small>وضعیت دفتر</small><strong id="settingsOfficeStatus">—</strong><small>بر اساس رکورد دفتر</small></div>
+ </div>
+ <div class="section card"><div class="sectionhead"><h2>اطلاعات دفتر مشترک</h2></div><div id="settingsOfficeInfo" class="detail-grid"><div class="empty">در حال بارگذاری...</div></div></div>
+ <div class="section card">
+  <div class="sectionhead"><h2>حساب‌های مدیران</h2><span class="pill">نقش یکسان و هم‌سطح</span></div>
+  <div id="settingsAdmins" class="tablewrap"><div class="empty">در حال بارگذاری حساب‌ها...</div></div>
+  <p class="notice">نشانی ایمیل فقط برای حسابی که اکنون وارد آن شده‌اید از نشست امن احراز هویت نمایش داده می‌شود. برای حساب دیگر، اطلاعات پروفایل و شناسه کوتاه نمایش داده می‌شود؛ ایمیل سایر کاربران از جدول پروفایل قابل استخراج نیست.</p>
+ </div>
+ <div class="section card">
+  <div class="sectionhead"><h2>وضعیت امنیت و دسترسی‌ها</h2></div>
+  <div class="detail-grid">
+   <div class="detail-item"><small>تفکیک اطلاعات</small><strong>محدود به دفتر مشترک</strong><div class="notice">داده‌ها با office_id دفتر جاری فیلتر می‌شوند.</div></div>
+   <div class="detail-item"><small>مدیریت نقش‌ها</small><strong>غیرفعال در پنل</strong><div class="notice">هیچ مدیر عادی نمی‌تواند نقش مدیر دیگر را تغییر دهد.</div></div>
+   <div class="detail-item"><small>مدیریت حساب‌ها</small><strong>بدون حذف یا ساخت حساب</strong><div class="notice">ایجاد یا غیرفعال‌سازی حساب از این صفحه انجام نمی‌شود.</div></div>
+   <div class="detail-item"><small>ثبت رویدادها</small><strong>گزارش فعالیت پایگاه داده</strong><div class="notice">رویدادهای ثبت‌شده برای داده‌های اصلی دفتر قابل مشاهده‌اند.</div></div>
+  </div>
+  <p class="notice">کلید عمومی Supabase فقط با محدودیت‌های RLS استفاده می‌شود. کلید service_role، رمز عبور و کلیدهای خصوصی نباید در این صفحه یا فایل‌های عمومی GitHub قرار بگیرند.</p>
+ </div>
+ <div class="section card"><div class="sectionhead"><h2>آخرین فعالیت‌های ثبت‌شده دفتر</h2></div><div id="settingsAudit" class="tablewrap"><div class="empty">در حال بارگذاری سوابق...</div></div></div>
+ <div class="section card"><div class="sectionhead"><h2>نشست فعلی</h2></div><div id="settingsSession" class="detail-grid"><div class="empty">در حال بارگذاری...</div></div></div>
+</section>
 <p class="notice">رسا هوم · نسخه اتصال اولیه. اطلاعات بر اساس مجوزهای پایگاه داده Supabase نمایش داده می‌شوند.</p>
 </main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -268,10 +297,10 @@ body>#propertyLightbox.property-lightbox-screen.open{position:fixed!important;in
 const SUPABASE_URL = 'https://nwcwhalfexvhqfcngboi.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_o846YwmUVGZ7qRHDabgOKg_2ep6dYAJ';
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const titles={dashboard:'داشبورد مدیریت',people:'مشتریان و مالکان',properties:'فایل‌های ملکی',requests:'درخواست‌های مشتریان',followups:'پیگیری‌ها و بازدیدها',reports:'گزارش‌ها',settings:'تنظیمات'};
+const titles={dashboard:'داشبورد مدیریت',people:'مشتریان و مالکان',properties:'فایل‌های ملکی',requests:'درخواست‌های مشتریان',followups:'پیگیری‌ها و بازدیدها',reports:'گزارش‌ها',settings:'مدیریت حساب‌ها و امنیت'};
 let currentUser=null, currentProfile=null;
 const el=id=>document.getElementById(id);
-function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}if(id==='requests'){loadRequestPeople();loadRequests();}if(id==='followups'){loadFollowupOptions();loadFollowups();}if(id==='reports')loadReports();}
+function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}if(id==='requests'){loadRequestPeople();loadRequests();}if(id==='followups'){loadFollowupOptions();loadFollowups();}if(id==='reports')loadReports();if(id==='settings')loadSettings();}
 el('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 function setLoginMessage(msg){el('loginMessage').textContent=msg;}
 async function enterApp(user){
@@ -593,6 +622,75 @@ function exportReports(){
 el('reportPeriod').addEventListener('change',()=>{const custom=el('reportPeriod').value==='custom';el('reportStart').disabled=!custom;el('reportEnd').disabled=!custom;loadReports();});
 el('reportStart').addEventListener('change',loadReports);
 el('reportEnd').addEventListener('change',loadReports);
+
+
+function settingsDate(value){
+ if(!value)return '—';
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?'—':d.toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'});
+}
+function settingsAction(value){
+ return ({insert:'ثبت',update:'ویرایش',delete:'حذف'})[String(value||'').toLowerCase()]||String(value||'نامشخص');
+}
+async function loadSettings(){
+ const msg=el('settingsMessage');
+ msg.textContent='در حال دریافت اطلاعات حساب‌ها، دفتر و سوابق...';
+ ['settingsAdminCount','settingsActiveCount','settingsOfficeStatus'].forEach(id=>el(id).textContent='…');
+ el('settingsAdmins').innerHTML='<div class="empty">در حال دریافت حساب‌ها...</div>';
+ el('settingsAudit').innerHTML='<div class="empty">در حال دریافت سوابق...</div>';
+ const officeId=currentProfile?.office_id;
+ if(!officeId){msg.textContent='شناسه دفتر فعال در نشست فعلی موجود نیست.';return;}
+ const results=await Promise.all([
+  client.from('offices').select('id,name,created_at').eq('id',officeId).maybeSingle(),
+  client.from('profiles').select('id,office_id,full_name,role,is_active,created_at').eq('office_id',officeId).order('created_at',{ascending:true}),
+  client.from('audit_logs').select('id,actor_id,action,entity_table,entity_id,created_at').eq('office_id',officeId).order('created_at',{ascending:false}).limit(12)
+ ]);
+ const officeRes=results[0],profilesRes=results[1],auditRes=results[2];
+ if(officeRes.error||profilesRes.error){
+  msg.textContent='دریافت اطلاعات اصلی انجام نشد: '+(officeRes.error?.message||profilesRes.error?.message);
+  el('settingsOfficeInfo').innerHTML='<div class="empty">اطلاعات دفتر در دسترس نیست.</div>';
+  el('settingsAdmins').innerHTML='<div class="empty">فهرست مدیران بارگذاری نشد.</div>';
+  return;
+ }
+ const office=officeRes.data,profiles=profilesRes.data||[];
+ const active=profiles.filter(p=>p.is_active);
+ el('settingsAdminCount').textContent=profiles.length.toLocaleString('fa-IR');
+ el('settingsActiveCount').textContent=active.length.toLocaleString('fa-IR');
+ el('settingsOfficeStatus').textContent=office?'فعال':'نامشخص';
+ el('settingsOfficeInfo').innerHTML=office?
+  '<div class="detail-item"><small>نام دفتر</small><strong>'+esc(office.name||'بدون نام')+'</strong></div>'+
+  '<div class="detail-item"><small>شناسه دفتر</small><span dir="ltr">'+esc(office.id)+'</span></div>'+
+  '<div class="detail-item"><small>تاریخ ایجاد دفتر</small>'+settingsDate(office.created_at)+'</div>'+
+  '<div class="detail-item"><small>وضعیت دسترسی</small><strong>دفتر جاری نشست</strong></div>':
+  '<div class="empty">رکورد دفتر پیدا نشد یا دسترسی خواندن وجود ندارد.</div>';
+ if(!profiles.length){
+  el('settingsAdmins').innerHTML='<div class="empty">هیچ پروفایلی برای این دفتر پیدا نشد.</div>';
+ }else{
+  el('settingsAdmins').innerHTML='<table class="table"><thead><tr><th>نام مدیر</th><th>ایمیل / شناسه حساب</th><th>نقش</th><th>وضعیت</th><th>تاریخ ایجاد پروفایل</th><th>نشست فعلی</th></tr></thead><tbody>'+
+  profiles.map(p=>{
+   const isMe=p.id===currentUser?.id;
+   const label=p.full_name|| (isMe?(currentUser.email||'مدیر فعلی'):'مدیر بدون نام');
+   const identity=isMe?(currentUser.email||'ایمیل نشست در دسترس نیست'):'شناسه …'+String(p.id).slice(-8);
+   return '<tr><td>'+esc(label)+'</td><td dir="ltr">'+esc(identity)+'</td><td><span class="pill">'+esc(p.role||'بدون نقش')+'</span></td><td><span class="pill">'+(p.is_active?'فعال':'غیرفعال')+'</span></td><td>'+settingsDate(p.created_at)+'</td><td>'+(isMe?'<span class="pill">حساب واردشده</span>':'—')+'</td></tr>';
+  }).join('')+'</tbody></table>';
+ }
+ el('settingsSession').innerHTML=
+  '<div class="detail-item"><small>نام حساب فعلی</small><strong>'+esc(currentProfile.full_name||'بدون نام ثبت‌شده')+'</strong></div>'+
+  '<div class="detail-item"><small>ایمیل نشست</small><span dir="ltr">'+esc(currentUser?.email||'—')+'</span></div>'+
+  '<div class="detail-item"><small>نقش نشست</small><strong>'+esc(currentProfile.role||'—')+'</strong></div>'+
+  '<div class="detail-item"><small>وضعیت پروفایل</small><strong>'+(currentProfile.is_active?'فعال':'غیرفعال')+'</strong></div>';
+ if(auditRes.error){
+  el('settingsAudit').innerHTML='<div class="empty">خواندن سوابق ممکن نشد: '+esc(auditRes.error.message)+'</div>';
+ }else{
+  const actorNames=new Map(profiles.map(p=>[p.id,p.full_name||('مدیر …'+p.id.slice(-6))]));
+  const logs=auditRes.data||[];
+  el('settingsAudit').innerHTML=logs.length?
+   '<table class="table"><thead><tr><th>زمان</th><th>مدیر</th><th>عملیات</th><th>بخش</th><th>شناسه رکورد</th></tr></thead><tbody>'+
+   logs.map(x=>'<tr><td>'+settingsDate(x.created_at)+'</td><td>'+esc(actorNames.get(x.actor_id)||'حساب ناشناس / حذف‌شده')+'</td><td>'+esc(settingsAction(x.action))+'</td><td>'+esc(x.entity_table||'—')+'</td><td dir="ltr">'+esc(x.entity_id||'—')+'</td></tr>').join('')+
+   '</tbody></table>':'<div class="empty">هنوز رویدادی در گزارش فعالیت دفتر ثبت نشده است.</div>';
+ }
+ msg.textContent='اطلاعات با موفقیت از پایگاه داده خوانده شد. '+profiles.length.toLocaleString('fa-IR')+' پروفایل مدیریتی در این دفتر یافت شد.';
+}
 
 async function loadPeople(){
  const box=el('peopleTable');box.textContent='در حال بارگذاری مشتریان...';
