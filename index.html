@@ -216,7 +216,7 @@ el('propertyForm').addEventListener('submit',async e=>{
   }
  }
  b.disabled=false;b.textContent='ذخیره فایل ملک';
- el('propertyForm').reset();el('propCity').value='یزد';el('propertyForm').classList.add('hidden');el('photoPreview').textContent='';
+ el('propertyForm').reset();el('propCity').value='یزد';el('photoPreview').textContent='';
  await loadProperties();await loadDashboard();
  msg.textContent=failed.length?'ملک ثبت شد، اما بعضی تصاویر بارگذاری نشدند: '+failed.join(' | '):'ملک و '+uploaded.length.toLocaleString('fa-IR')+' تصویر با موفقیت ثبت شد.';
 });
