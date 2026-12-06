@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
                     intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*"});
                     startActivityForResult(intent, FILE_CHOOSER_REQUEST);
                     return true;
-                } catch (ActivityNotFoundException | RuntimeException e) {
+                } catch (RuntimeException e) {
                     fileCallback = null;
                     Toast.makeText(MainActivity.this, "امکان باز کردن انتخاب‌گر تصویر وجود ندارد", Toast.LENGTH_SHORT).show();
                     return false;
