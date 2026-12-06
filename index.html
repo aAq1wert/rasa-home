@@ -69,7 +69,7 @@
 <form id="propertyForm" class="hidden">
 <div class="formrow">
 <div class="field"><label for="propTitle">عنوان فایل *</label><input id="propTitle" required maxlength="180" placeholder="مثلاً آپارتمان ۱۲۰ متری صفائیه"></div>
-<div class="field"><label for="propDeal">نوع معامله *</label><select id="propDeal" required><option value="فروش">فروش</option><option value="رهن و اجاره">رهن و اجاره</option><option value="اجاره">اجاره</option><option value="رهن کامل">رهن کامل</option></select></div>
+<div class="field"><label for="propDeal">نوع معامله *</label><select id="propDeal" required><option value="sale">فروش</option><option value="rent">رهن و اجاره / اجاره</option><option value="mortgage">رهن کامل</option><option value="pre_sale">پیش‌فروش</option></select></div>
 <div class="field"><label for="propType">نوع ملک *</label><select id="propType" required><option value="آپارتمان">آپارتمان</option><option value="خانه">خانه</option><option value="زمین">زمین</option><option value="مغازه">مغازه</option><option value="دفتر کار">دفتر کار</option><option value="باغ و ویلا">باغ و ویلا</option><option value="سایر">سایر</option></select></div>
 <div class="field"><label for="propOwner">مالک</label><select id="propOwner"><option value="">بدون انتخاب مالک</option></select></div>
 <div class="field"><label for="propCity">شهر</label><input id="propCity" value="یزد" maxlength="100"></div>
@@ -173,7 +173,7 @@ async function loadProperties(){
  const imageMap=new Map(imageResults.map(x=>[x.id,x.urls]));
  box.innerHTML=data.map(p=>{
    const urls=imageMap.get(p.id)||[];
-   return '<div class="card property-card"><div class="sectionhead"><div><strong>'+esc(p.title)+'</strong><div class="notice">'+esc(p.property_type||'')+' · '+esc(p.deal_type||'')+' · '+esc([p.city,p.area].filter(Boolean).join('، '))+'</div></div><span class="pill">'+esc(p.status||'—')+'</span></div><div class="notice">متراژ: '+esc(p.area_m2??'—')+' متر · اتاق: '+esc(p.rooms??'—')+'</div><div class="notice">قیمت: '+toman(p.price)+' · رهن: '+toman(p.deposit)+' · اجاره: '+toman(p.monthly_rent)+'</div>'+(urls.length?'<div class="property-images">'+urls.map(u=>'<img src="'+esc(u)+'" alt="تصویر ملک" loading="lazy">').join('')+'</div>':'<div class="notice">تصویری برای این فایل ثبت نشده است.</div>')+'</div>';
+   return '<div class="card property-card"><div class="sectionhead"><div><strong>'+esc(p.title)+'</strong><div class="notice">'+esc(p.property_type||'')+' · '+esc(({sale:'فروش',rent:'رهن و اجاره / اجاره',mortgage:'رهن کامل',pre_sale:'پیش‌فروش'})[p.deal_type]||p.deal_type||'')+' · '+esc([p.city,p.area].filter(Boolean).join('، '))+'</div></div><span class="pill">'+esc(p.status||'—')+'</span></div><div class="notice">متراژ: '+esc(p.area_m2??'—')+' متر · اتاق: '+esc(p.rooms??'—')+'</div><div class="notice">قیمت: '+toman(p.price)+' · رهن: '+toman(p.deposit)+' · اجاره: '+toman(p.monthly_rent)+'</div>'+(urls.length?'<div class="property-images">'+urls.map(u=>'<img src="'+esc(u)+'" alt="تصویر ملک" loading="lazy">').join('')+'</div>':'<div class="notice">تصویری برای این فایل ثبت نشده است.</div>')+'</div>';
  }).join('');
 }
 el('showPropertyForm').addEventListener('click',async()=>{el('propertyForm').classList.toggle('hidden');await loadOwners();});
