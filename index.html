@@ -39,7 +39,18 @@
 .property-lightbox-screen{padding:calc(60px + env(safe-area-inset-top)) 42px calc(64px + env(safe-area-inset-bottom))!important}
 .property-lightbox-screen button{width:38px!important;height:38px!important;font-size:24px!important}
 .property-lightbox-screen .lightbox-prev{right:5px!important}.property-lightbox-screen .lightbox-next{left:5px!important}
-}</style>
+}
+/* Final high-specificity override: neutralize legacy #propertyModal dialog rules */
+html,body{max-width:100%;overflow-x:hidden}
+body>#propertyModal.property-detail-screen.open{position:fixed!important;inset:0!important;display:block!important;width:100vw!important;min-width:100vw!important;max-width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;transform:none!important;z-index:2147483000!important;overflow-y:auto!important;background:#101114!important}
+body>#propertyModal.property-detail-screen.open>.modal-box{position:relative!important;display:block!important;float:none!important;flex:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:100%!important;max-height:none!important;margin:0!important;padding:12px 14px calc(30px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;overflow:visible!important;box-sizing:border-box!important}
+body>#propertyLightbox.property-lightbox-screen.open{position:fixed!important;inset:0!important;display:flex!important;width:100vw!important;min-width:100vw!important;max-width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;transform:none!important;z-index:2147483001!important}
+@media(max-width:850px){
+ body>#propertyModal.property-detail-screen.open>.modal-box{width:100vw!important;min-width:0!important}
+ body>#propertyModal .detail-grid{grid-template-columns:1fr!important}
+ body>#propertyModal .detail-gallery img{flex:0 0 88vw!important;width:88vw!important;height:42vh!important;min-height:250px!important;max-height:390px!important}
+}
+</style>
 </head>
 <body>
 <div id="loginScreen" class="login-wrap">
