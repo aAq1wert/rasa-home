@@ -203,7 +203,12 @@ function closePropertyDetails(){el('propertyModal').classList.remove('open');}
 async function openPropertyDetails(id){
  const modal=el('propertyModal'),body=el('propertyDetailBody');
  if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ const modalBox=modal.querySelector('.modal-box');
+ ['position','top','right','bottom','left','width','min-width','max-width','height','min-height','max-height','margin','transform','z-index','box-sizing'].forEach((k)=>modal.style.setProperty(k,({position:'fixed',top:'0',right:'0',bottom:'0',left:'0',width:'100vw', 'min-width':'100vw','max-width':'100vw',height:'100dvh','min-height':'100dvh','max-height':'100dvh',margin:'0',transform:'none','z-index':'2147483000','box-sizing':'border-box'})[k],'important'));
+ modal.style.setProperty('display','flex','important');modal.style.setProperty('align-items','stretch','important');modal.style.setProperty('justify-content','stretch','important');modal.style.setProperty('padding','0','important');modal.style.setProperty('overflow','hidden','important');
+ if(modalBox){['position','width','min-width','max-width','height','min-height','max-height','margin','border-radius','box-sizing','overflow-y'].forEach((k)=>modalBox.style.setProperty(k,({position:'relative',width:'100vw','min-width':'100vw','max-width':'100vw',height:'100dvh','min-height':'100dvh','max-height':'100dvh',margin:'0','border-radius':'0','box-sizing':'border-box','overflow-y':'auto'})[k],'important'));modalBox.style.setProperty('flex','1 1 100%','important');}
  const galleryOverlay=el('propertyLightbox');if(galleryOverlay.parentElement!==document.body)document.body.appendChild(galleryOverlay);
+
  modal.classList.add('open');body.textContent='در حال دریافت اطلاعات کامل ملک...';
  const {data:p,error}=await client.from('properties').select('id,title,deal_type,property_type,city,area,address,area_m2,rooms,price,deposit,monthly_rent,status,description,created_at,owner_person_id').eq('id',id).eq('office_id',currentProfile.office_id).maybeSingle();
  if(error||!p){body.textContent='دریافت جزئیات انجام نشد: '+(error?.message||'فایل پیدا نشد');return;}
