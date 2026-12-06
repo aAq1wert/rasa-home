@@ -77,9 +77,9 @@
 <div class="field"><label for="propAddress">آدرس</label><input id="propAddress" maxlength="500"></div>
 <div class="field"><label for="propSize">متراژ (متر مربع)</label><input id="propSize" type="number" min="0" step="0.01"></div>
 <div class="field"><label for="propRooms">تعداد اتاق</label><input id="propRooms" type="number" min="0" step="1"></div>
-<div class="field"><label for="propPrice">قیمت فروش (تومان)</label><input id="propPrice" type="number" min="0" step="1"></div>
-<div class="field"><label for="propDeposit">مبلغ رهن (تومان)</label><input id="propDeposit" type="number" min="0" step="1"></div>
-<div class="field"><label for="propRent">اجاره ماهانه (تومان)</label><input id="propRent" type="number" min="0" step="1"></div>
+<div class="field"><label for="propPrice">قیمت فروش (تومان)</label><input id="propPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="مثلاً 8,500,000,000" data-money></div>
+<div class="field"><label for="propDeposit">مبلغ رهن (تومان)</label><input id="propDeposit" type="text" inputmode="numeric" autocomplete="off" placeholder="مثلاً 300,000,000" data-money></div>
+<div class="field"><label for="propRent">اجاره ماهانه (تومان)</label><input id="propRent" type="text" inputmode="numeric" autocomplete="off" placeholder="مثلاً 15,000,000" data-money></div>
 <div class="field"><label for="propStatus">وضعیت فایل</label><select id="propStatus"><option value="active">فعال</option><option value="reserved">رزرو شده</option><option value="sold">فروخته شده</option><option value="rented">اجاره داده شده</option><option value="archived">بایگانی</option></select></div>
 <div class="field" style="grid-column:1/-1"><label for="propDescription">توضیحات و امکانات</label><textarea id="propDescription" rows="4" maxlength="5000" placeholder="توضیحات ملک، امکانات، شرایط بازدید و..."></textarea></div>
 <div class="field" style="grid-column:1/-1"><label for="propPhotos">تصاویر ملک (حداکثر ۸ عکس، هر عکس حداکثر ۵ مگابایت)</label><input id="propPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><div class="notice">فرمت‌های مجاز: JPG، PNG و WebP. عکس‌ها در فضای خصوصی دفتر ذخیره می‌شوند.</div><div id="photoPreview" class="notice"></div></div>
@@ -157,6 +157,19 @@ async function loadOwners(){
  if(keep)select.value=keep;
 }
 function toman(n){return n==null||n===''?'—':Number(n).toLocaleString('fa-IR')+' تومان';}
+function englishDigits(value){return String(value).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));}
+function moneyDigits(value){return englishDigits(value).replace(/[^0-9]/g,'');}
+function formatMoney(value){const digits=moneyDigits(value);return digits?digits.replace(/\B(?=(\d{3})+(?!\d))/g,','):'';}
+document.querySelectorAll('[data-money]').forEach(input=>{
+ input.addEventListener('input',()=>{
+  const before=input.value.slice(0,input.selectionStart||0);
+  const caretDigits=moneyDigits(before).length;
+  input.value=formatMoney(input.value);
+  let pos=0,count=0;
+  while(pos<input.value.length&&count<caretDigits){if(/[0-9]/.test(input.value[pos]))count++;pos++;}
+  input.setSelectionRange(pos,pos);
+ });
+});
 async function loadProperties(){
  const box=el('propertiesList');box.textContent='در حال بارگذاری فایل‌ها...';
  const {data,error}=await client.from('properties').select('id,title,deal_type,property_type,city,area,area_m2,rooms,price,deposit,monthly_rent,status,created_at').eq('office_id',currentProfile.office_id).order('created_at',{ascending:false}).limit(100);
@@ -190,7 +203,7 @@ el('propertyForm').addEventListener('submit',async e=>{
  const b=el('saveProperty'),msg=el('propertyMessage'),files=Array.from(el('propPhotos').files||[]);
  if(files.length>8||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024)){msg.textContent='تعداد یا اندازه/فرمت عکس‌ها مجاز نیست.';return;}
  b.disabled=true;b.textContent='در حال ثبت ملک...';msg.textContent='';
- const num=id=>el(id).value===''?null:Number(el(id).value);
+ const num=id=>{const value=moneyDigits(el(id).value);return value===''?null:Number(value);};
  const payload={
   office_id:currentProfile.office_id,owner_person_id:el('propOwner').value||null,
   title:el('propTitle').value.trim(),deal_type:el('propDeal').value,property_type:el('propType').value,
