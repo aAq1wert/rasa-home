@@ -30,8 +30,7 @@ create table if not exists public.people (
   full_name text not null, phone text,
   person_type text not null default 'customer' check (person_type in ('customer','owner','both')),
   notes text, created_by uuid references auth.users(id),
-  created_at timestamptz not null default now(),
-  unique (id, office_id)
+  created_at timestamptz not null default now()
 );
 
 create table if not exists public.properties (
@@ -44,8 +43,7 @@ create table if not exists public.properties (
   deposit numeric(18,2), monthly_rent numeric(18,2),
   status text not null default 'active' check (status in ('active','reserved','sold','rented','archived')),
   description text, created_by uuid references auth.users(id),
-  created_at timestamptz not null default now(),
-  unique (id, office_id)
+  created_at timestamptz not null default now()
 );
 
 create table if not exists public.requests (
@@ -79,9 +77,19 @@ create table if not exists public.audit_logs (
 );
 
 -- Ensure linked records always belong to the same office.
-alter table public.people add constraint people_id_office_unique unique (id, office_id);
-alter table public.properties add constraint properties_id_office_unique unique (id, office_id);
-alter table public.requests add constraint requests_id_office_unique unique (id, office_id);
+do $
+begin
+  if not exists (select 1 from pg_constraint where conname = 'people_id_office_unique') then
+    alter table public.people add constraint people_id_office_unique unique (id, office_id);
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'properties_id_office_unique') then
+    alter table public.properties add constraint properties_id_office_unique unique (id, office_id);
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'requests_id_office_unique') then
+    alter table public.requests add constraint requests_id_office_unique unique (id, office_id);
+  end if;
+end
+$;
 
 alter table public.properties drop constraint if exists properties_owner_person_id_fkey;
 alter table public.requests drop constraint if exists requests_person_id_fkey;
@@ -239,7 +247,8 @@ create policy followups_delete_office on public.followups for delete to authenti
 create policy audit_logs_select_office on public.audit_logs for select to authenticated
 using (office_id = (select public.current_user_office_id()));
 
-revoke all on public.offices, public.profiles, public.people, public.properties, public.requests, public.followups, public.audit_logs from anon;
+revoke all on public.offices, public.profiles, public.audit_logs from anon, authenticated;
+revoke all on public.people, public.properties, public.requests, public.followups from anon;
 grant select on public.offices, public.profiles, public.audit_logs to authenticated;
 grant select, insert, update, delete on public.people, public.properties, public.requests, public.followups to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
