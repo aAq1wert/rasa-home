@@ -165,7 +165,26 @@ body>#propertyLightbox.property-lightbox-screen.open{position:fixed!important;in
 </div></section>
 <div id="propertyModal" class="property-detail-screen" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-box"><div class="sectionhead"><h2 id="detailTitle">جزئیات فایل ملک</h2><button class="btn secondary" type="button" onclick="closePropertyDetails()">بستن</button></div><div id="propertyDetailBody" class="notice">در حال دریافت اطلاعات...</div></div></div>
 <div id="propertyLightbox" class="property-lightbox-screen" role="dialog" aria-modal="true" aria-label="نمایش تصاویر ملک"><button class="lightbox-close" type="button" onclick="closePropertyLightbox()" aria-label="بستن">×</button><button class="lightbox-prev" type="button" onclick="stepPropertyLightbox(-1)" aria-label="تصویر قبلی">‹</button><img id="lightboxImage" alt="تصویر بزرگ ملک"><button class="lightbox-next" type="button" onclick="stepPropertyLightbox(1)" aria-label="تصویر بعدی">›</button><div id="lightboxCount" class="lightbox-count"></div></div>
-<section class="content" id="requests"><div class="card"><h2>درخواست‌های مشتریان</h2><p class="notice">اتصال و مدیریت درخواست‌ها در مرحله بعدی توسعه فعال می‌شود.</p></div></section>
+<section class="content" id="requests">
+<div class="card">
+<div class="sectionhead"><div><h2>مدیریت درخواست‌های مشتریان</h2><p class="notice">ثبت نیاز مشتری، پیگیری وضعیت و تطبیق با فایل‌های فعال دفتر</p></div><button class="btn" id="showRequestForm" type="button">+ ثبت درخواست</button></div>
+<form id="requestForm" class="hidden">
+<div class="formrow">
+<div class="field"><label for="requestPerson">مشتری</label><select id="requestPerson"><option value="">بدون اتصال به مشتری</option></select></div>
+<div class="field"><label for="requestDeal">نوع درخواست *</label><select id="requestDeal" required><option value="buy">خرید</option><option value="rent">اجاره</option><option value="mortgage">رهن کامل</option></select></div>
+<div class="field"><label for="requestType">نوع ملک</label><select id="requestType"><option value="">فرقی ندارد</option><option>آپارتمان</option><option>خانه</option><option>زمین</option><option>مغازه</option><option>دفتر کار</option><option>باغ و ویلا</option><option>کلنگی</option></select></div>
+<div class="field"><label for="requestCity">شهر</label><input id="requestCity" value="یزد" maxlength="100"></div>
+<div class="field"><label for="requestMinArea">حداقل متراژ (متر)</label><input id="requestMinArea" inputmode="decimal" type="number" min="0"></div>
+<div class="field"><label for="requestMaxArea">حداکثر متراژ (متر)</label><input id="requestMaxArea" inputmode="decimal" type="number" min="0"></div>
+<div class="field"><label for="requestMinBudget">حداقل بودجه (تومان)</label><input id="requestMinBudget" data-request-money inputmode="numeric"></div>
+<div class="field"><label for="requestMaxBudget">حداکثر بودجه (تومان)</label><input id="requestMaxBudget" data-request-money inputmode="numeric"></div>
+</div>
+<div class="field"><label for="requestNotes">توضیحات و اولویت‌های مشتری</label><textarea id="requestNotes" rows="3" maxlength="2000" placeholder="محله، تعداد اتاق، امکانات و توضیحات دیگر..."></textarea></div>
+<div class="actions"><button class="btn" id="saveRequest" type="submit">ذخیره درخواست</button><button class="btn secondary" id="cancelRequest" type="button">انصراف</button></div><div id="requestMessage" class="message" role="status"></div>
+</form>
+</div>
+<div class="section"><div class="sectionhead"><h2>درخواست‌های ثبت‌شده</h2><button class="btn secondary" type="button" onclick="loadRequests()">به‌روزرسانی</button></div><div id="requestsList"><div class="empty">در حال بارگذاری درخواست‌ها...</div></div></div>
+</section>
 <section class="content" id="followups"><div class="card"><h2>پیگیری‌ها و بازدیدها</h2><p class="notice">اتصال و مدیریت پیگیری‌ها در مرحله بعدی توسعه فعال می‌شود.</p></div></section>
 <section class="content" id="reports"><div class="card"><h2>گزارش‌ها</h2><p class="notice">گزارش‌های مدیریتی پس از تکمیل ماژول‌ها فعال می‌شوند.</p></div></section>
 <section class="content" id="settings"><div class="card"><h2>تنظیمات سامانه</h2><p class="notice">دو حساب مدیر با نقش یکسان admin و دفتر مشترک از پایگاه داده خوانده می‌شوند. تغییر نقش کاربران از این صفحه انجام نمی‌شود.</p></div></section>
@@ -179,7 +198,7 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_K
 const titles={dashboard:'داشبورد مدیریت',people:'مشتریان و مالکان',properties:'فایل‌های ملکی',requests:'درخواست‌های مشتریان',followups:'پیگیری‌ها و بازدیدها',reports:'گزارش‌ها',settings:'تنظیمات'};
 let currentUser=null, currentProfile=null;
 const el=id=>document.getElementById(id);
-function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}}
+function showPage(id){document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));el('pageTitle').textContent=titles[id]||'رسا هوم';if(id==='people')loadPeople();if(id==='properties'){loadOwners();loadProperties();}if(id==='requests'){loadRequestPeople();loadRequests();}}
 el('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 function setLoginMessage(msg){el('loginMessage').textContent=msg;}
 async function enterApp(user){
@@ -216,6 +235,81 @@ async function loadDashboard(){
  el('connectionStatus').textContent='متصل به Supabase؛ حساب '+(currentProfile.full_name||currentUser.email)+' فعال است. آمار بر اساس دفتر مشترک مدیران خوانده شد.';
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+const requestDealLabels={buy:'خرید',rent:'اجاره',mortgage:'رهن کامل'};
+const requestStatusLabels={open:'جدید',in_progress:'در حال پیگیری',matched:'ملک منطبق پیدا شد',closed:'بسته‌شده'};
+function requestNumber(id){const v=moneyDigits(el(id).value);return v===''?null:Number(v);}
+async function loadRequestPeople(){
+ const sel=el('requestPerson');if(!sel)return;const keep=sel.value;
+ const {data,error}=await client.from('people').select('id,full_name,phone').eq('office_id',currentProfile.office_id).order('full_name');
+ if(error){sel.innerHTML='<option value="">خطا در دریافت مشتریان</option>';return;}
+ sel.innerHTML='<option value="">بدون اتصال به مشتری</option>'+(data||[]).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.full_name)+(p.phone?' · '+esc(p.phone):'')+'</option>').join('');
+ if(keep)sel.value=keep;
+}
+async function loadRequests(){
+ const box=el('requestsList');if(!box||!currentProfile)return;box.innerHTML='<div class="empty">در حال دریافت درخواست‌ها...</div>';
+ const {data,error}=await client.from('requests').select('id,person_id,deal_type,property_type,city,min_area_m2,max_area_m2,min_budget,max_budget,notes,status,created_at').eq('office_id',currentProfile.office_id).order('created_at',{ascending:false}).limit(250);
+ if(error){box.innerHTML='<div class="empty">خطا در دریافت درخواست‌ها: '+esc(error.message)+'</div>';return;}
+ if(!data?.length){box.innerHTML='<div class="empty">هنوز درخواستی ثبت نشده است. برای شروع روی «ثبت درخواست» بزنید.</div>';return;}
+ const ids=[...new Set(data.map(x=>x.person_id).filter(Boolean))];
+ let people={};if(ids.length){const {data:ps}=await client.from('people').select('id,full_name,phone').eq('office_id',currentProfile.office_id).in('id',ids);(ps||[]).forEach(p=>people[p.id]=p);}
+ box.innerHTML=data.map(r=>{
+ const person=people[r.person_id];const budget=r.min_budget!=null||r.max_budget!=null?((r.min_budget!=null?toman(r.min_budget):'بدون حداقل')+' تا '+(r.max_budget!=null?toman(r.max_budget):'بدون سقف')):'تعیین نشده';
+ const area=r.min_area_m2!=null||r.max_area_m2!=null?((r.min_area_m2??'—')+' تا '+(r.max_area_m2??'—')+' متر'):'تعیین نشده';
+ return '<article class="card property-card"><div class="sectionhead"><div><strong>'+esc(person?.full_name||'مشتری ثبت‌نشده')+'</strong><div class="notice">'+esc(requestDealLabels[r.deal_type]||r.deal_type)+' · '+esc(r.property_type||'نوع ملک آزاد')+' · '+esc(r.city||'شهر نامشخص')+'</div></div><span class="pill">'+esc(requestStatusLabels[r.status]||r.status)+'</span></div><div class="notice">متراژ: '+esc(area)+' · بودجه: '+esc(budget)+'</div>'+(person?.phone?'<div class="notice">تماس: '+esc(person.phone)+'</div>':'')+(r.notes?'<p class="notice">'+esc(r.notes)+'</p>':'')+'<div class="actions" style="margin-top:12px"><select aria-label="وضعیت درخواست" id="reqStatus_'+esc(r.id)+'" style="background:#101114;color:white;border:1px solid var(--line);border-radius:8px;padding:8px">'+Object.entries(requestStatusLabels).map(([v,l])=>'<option value="'+v+'" '+(r.status===v?'selected':'')+'>'+l+'</option>').join('')+'</select><button class="btn secondary" type="button" onclick="updateRequestStatus(\''+esc(r.id)+'\')">ذخیره وضعیت</button><button class="btn" type="button" onclick="findRequestMatches(\''+esc(r.id)+'\')">یافتن فایل‌های منطبق</button><button class="btn secondary" type="button" onclick="deleteRequest(\''+esc(r.id)+'\')">حذف</button></div><div id="matches_'+esc(r.id)+'" class="notice" style="margin-top:8px"></div></article>';
+ }).join('');
+}
+el('showRequestForm').addEventListener('click',async()=>{el('requestForm').classList.toggle('hidden');await loadRequestPeople();});
+el('cancelRequest').addEventListener('click',()=>{el('requestForm').reset();el('requestCity').value='یزد';el('requestForm').classList.add('hidden');el('requestMessage').textContent='';});
+document.querySelectorAll('[data-request-money]').forEach(input=>input.addEventListener('input',()=>{input.value=formatMoney(input.value);}));
+el('requestForm').addEventListener('submit',async e=>{
+ e.preventDefault();const b=el('saveRequest'),msg=el('requestMessage');b.disabled=true;b.textContent='در حال ذخیره...';msg.textContent='';
+ const minArea=el('requestMinArea').value===''?null:Number(el('requestMinArea').value),maxArea=el('requestMaxArea').value===''?null:Number(el('requestMaxArea').value);
+ const minBudget=requestNumber('requestMinBudget'),maxBudget=requestNumber('requestMaxBudget');
+ if(minArea!=null&&maxArea!=null&&minArea>maxArea){msg.textContent='حداقل متراژ نمی‌تواند از حداکثر بیشتر باشد.';b.disabled=false;b.textContent='ذخیره درخواست';return;}
+ if(minBudget!=null&&maxBudget!=null&&minBudget>maxBudget){msg.textContent='حداقل بودجه نمی‌تواند از حداکثر بیشتر باشد.';b.disabled=false;b.textContent='ذخیره درخواست';return;}
+ const payload={office_id:currentProfile.office_id,person_id:el('requestPerson').value||null,deal_type:el('requestDeal').value,property_type:el('requestType').value||null,city:el('requestCity').value.trim()||null,min_area_m2:minArea,max_area_m2:maxArea,min_budget:minBudget,max_budget:maxBudget,notes:el('requestNotes').value.trim()||null,status:'open',created_by:currentUser.id};
+ const {error}=await client.from('requests').insert(payload);
+ b.disabled=false;b.textContent='ذخیره درخواست';
+ if(error){msg.textContent='ثبت درخواست انجام نشد: '+error.message;return;}
+ el('requestForm').reset();el('requestCity').value='یزد';el('requestForm').classList.add('hidden');msg.textContent='درخواست با موفقیت ثبت شد.';
+ await loadRequests();await loadDashboard();
+});
+async function updateRequestStatus(id){
+ const status=el('reqStatus_'+id)?.value;if(!status)return;
+ const {error}=await client.from('requests').update({status}).eq('id',id).eq('office_id',currentProfile.office_id);
+ if(error){alert('به‌روزرسانی وضعیت انجام نشد: '+error.message);return;}
+ await loadRequests();await loadDashboard();
+}
+async function deleteRequest(id){
+ if(!confirm('درخواست حذف شود؟ این عملیات قابل بازگشت نیست.'))return;
+ const {error}=await client.from('requests').delete().eq('id',id).eq('office_id',currentProfile.office_id);
+ if(error){alert('حذف درخواست انجام نشد: '+error.message);return;}
+ await loadRequests();await loadDashboard();
+}
+async function findRequestMatches(id){
+ const box=el('matches_'+id);if(!box)return;box.textContent='در حال تطبیق درخواست با فایل‌های فعال...';
+ const {data:r,error:re}=await client.from('requests').select('*').eq('id',id).eq('office_id',currentProfile.office_id).maybeSingle();
+ if(re||!r){box.textContent='خواندن درخواست ناموفق بود: '+(re?.message||'');return;}
+ const {data:ps,error}=await client.from('properties').select('id,title,deal_type,property_type,city,area,area_m2,price,deposit,monthly_rent,status').eq('office_id',currentProfile.office_id).eq('status','active').limit(300);
+ if(error){box.textContent='خواندن فایل‌ها ناموفق بود: '+error.message;return;}
+ const dealMap={buy:['sale','pre_sale'],rent:['rent'],mortgage:['mortgage']};
+ const matches=(ps||[]).filter(p=>{
+  if(!dealMap[r.deal_type]?.includes(p.deal_type))return false;
+  if(r.property_type&&p.property_type&&r.property_type!==p.property_type)return false;
+  if(r.city&&p.city&&r.city.trim().toLowerCase()!==p.city.trim().toLowerCase())return false;
+  if(r.min_area_m2!=null&&p.area_m2!=null&&Number(p.area_m2)<Number(r.min_area_m2))return false;
+  if(r.max_area_m2!=null&&p.area_m2!=null&&Number(p.area_m2)>Number(r.max_area_m2))return false;
+  const amount=r.deal_type==='buy'?p.price:r.deal_type==='mortgage'?p.deposit:p.monthly_rent;
+  if(r.min_budget!=null&&amount!=null&&Number(amount)<Number(r.min_budget))return false;
+  if(r.max_budget!=null&&amount!=null&&Number(amount)>Number(r.max_budget))return false;
+  return true;
+ });
+ if(!matches.length){box.textContent='فعلاً فایل فعالی با معیارهای ثبت‌شده پیدا نشد. معیارها را گسترده‌تر کنید یا فایل جدید ثبت کنید.';return;}
+ box.innerHTML='<strong>فایل‌های پیشنهادی ('+matches.length.toLocaleString('fa-IR')+')</strong><ul>'+matches.slice(0,12).map(p=>'<li>'+esc(p.title)+' · '+esc(p.property_type||'')+' · '+esc(p.city||'')+' · '+esc(p.area_m2??'—')+' متر · '+esc(toman(r.deal_type==='buy'?p.price:r.deal_type==='mortgage'?p.deposit:p.monthly_rent))+'</li>').join('')+'</ul>';
+ const {error:updateError}=await client.from('requests').update({status:'matched'}).eq('id',id).eq('office_id',currentProfile.office_id);
+ if(!updateError)await loadDashboard();
+}
 async function loadPeople(){
  const box=el('peopleTable');box.textContent='در حال بارگذاری مشتریان...';
  const {data,error}=await client.from('people').select('id,full_name,phone,person_type,notes,created_at').eq('office_id',currentProfile.office_id).order('created_at',{ascending:false}).limit(200);
